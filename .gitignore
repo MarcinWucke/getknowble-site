@@ -1,0 +1,21 @@
+# Skille Claude Code: kopiowane lokalnie z repo web-starter, nie commitujemy ich
+# do tego publicznego repo (GitHub Pages serwowałby je pod getknowble.com).
+.claude/skills/
+.agents/
+.codex/
+
+# Lokalne ustawienia Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Zależności, buildy, sekrety
+node_modules/
+dist/
+.env
+.env.*
+
+# Systemowe / edytory
+.DS_Store
+Thumbs.db
+.vscode/*
+screenshots/tmp/
