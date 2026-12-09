@@ -5,19 +5,22 @@ To repo to strona getknowble.com (marka Knowble). Pliki z szablonu `web-starter`
 
 ## To repo (getknowble.com)
 
-- Statyczny HTML + CSS bez frameworka i bez builda: `index.html`, `products/`,
-  `privacy/`, `privacy-creators/`, `404.html`. Style są w `<style>` w każdym pliku.
-- Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME`. Każdy merge do `main`
-  od razu zmienia stronę na produkcji: nie scalaj bez wyraźnej zgody Marcina.
-  Nie zmieniaj `CNAME`, `.nojekyll`, `robots.txt` ani `sitemap.xml` bez potrzeby.
-- Przebudowa trwa na gałęzi `redesign`. Podgląd lokalnie: `npx serve .` lub Live Server w VS Code.
-- Repo jest publiczne, a `.nojekyll` sprawia, że Pages serwuje też pliki z kropką.
-  Dlatego `.claude/skills/` jest w `.gitignore`: skille kopiuje się lokalnie z repo
-  `web-starter` (instrukcja w `docs/instalacja-skilli.md`). Nie wpisuj do repo nic poufnego.
-- Treść strony jest po angielsku (rynek USA, twórcy i ich odbiorcy). Rozmowa z Marcinem po polsku.
-- Materiały marki: logo w `assets/img/knowble-*.svg`, fonty w `assets/fonts/`.
-- Nie zmieniaj faktów biznesowych (30% udziału, $0 kosztu, 170+ badań, warunki FAQ)
-  bez potwierdzenia Marcina.
+- Strona jest budowana całkowicie od nowa w React (Next.js, eksport statyczny) na gałęzi
+  `redesign`. Ze starej strony zostaje tylko logo (`assets/img/knowble-*.svg`).
+  Stare pliki HTML na `main` to obecna strona produkcyjna: nie bierz z nich wyglądu,
+  układu ani tekstów.
+- Wygląd, układ, fonty, kolory i teksty projektujemy od zera ze skillami
+  (Impeccable, Taste, Frontend Design, UI UX Pro Max, GSAP, Three.js, Emil Kowalski, MengTo).
+- Hosting zostaje na GitHub Pages z domeną getknowble.com. Po przejściu na Next.js
+  wdrożenie idzie przez GitHub Actions, które publikują tylko zbudowany folder `out/`.
+  Źródło Pages przełącza się na „GitHub Actions” dopiero przy podmianie strony.
+- Każda zmiana na `main` trafia na żywą stronę: nie scalaj bez wyraźnej zgody Marcina.
+  Nie usuwaj pliku `CNAME` (domena).
+- Repo jest publiczne: `.claude/skills/` jest w `.gitignore`, skille kopiuje się lokalnie
+  z `web-starter` (`docs/instalacja-skilli.md`). Nie wpisuj do repo nic poufnego.
+- Treść strony po angielsku (twórcy i ich odbiorcy, rynek USA). Rozmowa z Marcinem po polsku.
+- Fakty biznesowe (udział twórcy, koszty, liczba badań, warunki współpracy) bierz
+  tylko z `BRIEF.md` albo od Marcina. Nie wymyślaj liczb.
 
 ## Organizacja
 
