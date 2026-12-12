@@ -406,8 +406,9 @@ if (reduce) {
   // 6. Wyjście pod paskiem (Casa Momo, kod): akapit i zdjęcie gasną do 60% w miarę, jak ich wysokość
   //    przechodzi pod dolną krawędź paska
   const navBottom = () => Math.round(document.getElementById('nav').getBoundingClientRect().bottom);
-  [...document.querySelectorAll('.statement p'), frame].forEach(el => gsap.to(el, { opacity: .6, ease: 'none',
-    scrollTrigger: { trigger: el === frame ? '#reveal' : el, start: () => 'top ' + navBottom(), end: () => 'bottom ' + navBottom(), scrub: true } }));
+  //    na trawie gaśnie samo zdjęcie, napis zostaje w pełni kremowy (Marcin 2026-12-13)
+  [...document.querySelectorAll('.statement p'), frameInner].forEach(el => gsap.to(el, { opacity: .6, ease: 'none',
+    scrollTrigger: { trigger: el === frameInner ? '#reveal' : el, start: () => 'top ' + navBottom(), end: () => 'bottom ' + navBottom(), scrub: true } }));
 }
 // Gładki róg z ScrollRadius Casa Momo (funkcje L i R, przepisane 1:1): łuk + krzywe, „smoothing” 0,8
 function smoothPath(w, h, rad, sm) {
