@@ -131,7 +131,7 @@
   .bar .mark, .links a { transition: color .4s ease; }
   .links { transition: background-color .4s ease; }
   .bar.on-light .mark, .bar.on-light .links a { color: var(--ink); }
-  .bar.on-light .links { background: #FFFFFF; box-shadow: inset 0 0 0 1px #111111; }  /* Marcin 2026-12-12: pełny, nie przezroczysty */
+  .bar.on-light .links { background: color-mix(in srgb, #111111 8%, transparent); box-shadow: none; }  /* Marcin 2026-12-12: szkło jak na brązie (rozmycie, lekki odcień), bez obwódki */
   .bar.on-light .links a { color: #111111; }
   .bar .btn { transition: background-color .4s ease, color .4s ease, border-radius .7s cubic-bezier(.52, 0, 0, 1); }
   .bar.on-light .btn { background: #111111; color: #FFFFFF; }
@@ -282,9 +282,10 @@
 
   /* ---------- SEKCJA 3: duża grafika otwierająca się przy przewijaniu ---------- */
   /* Sekcja 3: zdjęcie rośnie od połowy do pełnego ekranu, rogi prostują się, obraz w środku jedzie wolniej */
-  .reveal { height: 100vh; height: 100svh; position: relative; display: grid; align-items: center; justify-items: start; padding: 0 var(--m); }
+  .reveal { height: 100vh; height: 100svh; position: relative; overflow: hidden; contain: paint; display: grid; align-items: center; justify-items: start; padding: 0 var(--m); }
+  /* Firefox (2026-12-12): przy przewijaniu nie przycinał warstwy paralaksy (overflow: clip), stąd overflow: hidden + contain: paint na sekcji i ramce */
   /* jak #bigimage2 w Casa Momo (kod): ramka 100% x 100vh przycięta gładką ścieżką (clip-path z ich ScrollRadius) */
-  .reveal .frame { position: absolute; inset: 0; overflow: clip; transform-origin: 50% 50%; display: grid; place-items: center; }
+  .reveal .frame { position: absolute; inset: 0; overflow: hidden; contain: paint; transform-origin: 50% 50%; display: grid; place-items: center; }
   /* ParallaxImage: warstwa przesuwa się o -15%…+15%, obraz ma 130% wysokości i zaczyna od -15% */
   .reveal .inner { position: absolute; inset: 0; will-change: transform; }
   .reveal .frame .ph-img { position: absolute; left: 0; right: 0; top: -15%; height: 130%; aspect-ratio: auto; border-radius: 0; }
@@ -388,7 +389,7 @@
      więc napis można przypiąć do miejsc na zdjęciu w procentach. */
   .close { position: relative; height: 100vh; overflow: hidden; color: var(--fg); container-type: size; background: #FFFFFF; }
   /* Marcin 2026-12-12: obraz z ramą rośnie jak zdjęcie pod hero (skala 0,5 -> 1, rogi się prostują) */
-  .close-frame { position: absolute; inset: 0; overflow: clip; transform-origin: 50% 50%; background: #17120F; }
+  .close-frame { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 50%; background: #17120F; }
   /* Bez translate(-50%): pozycja w całych pikselach, a scena jest jedną warstwą,
      więc napis i rama przesuwają się razem i nic nie drga przy przewijaniu. */
   /* kadr niżej (Marcin): u góry ucina 12% nadmiaru zamiast połowy, więc rama mieści się w całości */
