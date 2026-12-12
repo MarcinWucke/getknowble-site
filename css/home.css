@@ -658,7 +658,7 @@
     /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */
     .bar.on-light .mm-btn { color: #111111; background: color-mix(in srgb, #111111 8%, transparent); }
     .bar.on-light .mmenu { background: #FFFFFF; color: #111111; }
-    .mm-open .mark { opacity: 1 !important; visibility: visible !important; }
+    /* logo w menu jak w Casa Momo: tylko gdy jest w pasku (na hero go nie ma) */
     /* podstrony: przycisk w pasku (flex), pasek nad ekranem menu */
     header.mm-host { position: relative; z-index: 20; }
     header.mm-host .mm-btn { position: relative; top: auto; right: auto; }
