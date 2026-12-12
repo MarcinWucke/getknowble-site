@@ -684,4 +684,7 @@
     .reveal { height: 100lvh; }
   }
   /* góra Safari (kolor tła strony) jak sekcja pod paskiem: biała na białych sekcjach (Marcin 2026-12-12) */
-  html.top-light { background: #FFFFFF; }
+  /* Safari 26 bierze kolor górnego paska z tła body (html bywa pomijane): oba zmieniają się z sekcją */
+  html.top-light, html.top-light body { background: #FFFFFF; }
+  /* Safari barwi paski na sztywno, gdy przy krawędzi ekranu leży stała warstwa (fixed): na dotyku chowamy niewidoczne ziarno na całym ekranie */
+  @media (hover: none) and (pointer: coarse) { .grain { display: none; } }
