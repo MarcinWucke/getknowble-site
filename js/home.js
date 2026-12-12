@@ -252,7 +252,7 @@ function setOpt(o) {
   const img = new URLSearchParams(location.search).get('img');
   setSlideImg(0, OPT('hero-1')); document.querySelector('.slide').style.setProperty('--mpos', '58%');
   setSlideImg(1, OPT('hero-2')); document.querySelectorAll('.slide')[1].style.setProperty('--mpos', '77%');
-  setSlideImg(2, OPT('hero-3f')); document.querySelectorAll('.slide')[2].style.setProperty('--mpos', '78%');  /* Marcin 2026-12-12: odbite lustrzanie */
+  setSlideImg(2, OPT('hero-4')); document.querySelectorAll('.slide')[2].style.setProperty('--mpos', '60%');  /* Marcin 2026-12-12: morze z dwiema żaglówkami */
   const q = new URLSearchParams(location.search); if (q.get('img2')) setSlideImg(1, q.get('img2'));
   if (img) { setSlideImg(0, img); const mp = new URLSearchParams(location.search).get('mpos'); if (mp) document.querySelector('.slide').style.setProperty('--mpos', mp + '%'); }
   document.fonts.ready.then(play);
@@ -260,7 +260,9 @@ function setOpt(o) {
 
 
 
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(play, 250); });
+/* Safari na telefonie zgłasza zmianę rozmiaru przy każdym schowaniu paska adresu: intro odtwarzamy ponownie tylko
+   przy zmianie szerokości w trakcie samego intro; po intro przeliczamy tylko wysokość liter (bez skoku na górę) */
+let rt, lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (locked) play(); else measureCap(); }, 250); });
 
 // ---------- Ruch przy przewijaniu (zmierzony na Casa Momo) ----------
 // 1. Wygładzone przewijanie: strona dogania kółko w ok. 1 s (u nich Lenis, ~8% drogi na klatkę).

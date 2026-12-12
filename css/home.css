@@ -596,16 +596,16 @@
   html[data-opt="italia"] .slide { background-size: cover; background-repeat: no-repeat; background-position: center; }
   html[data-opt="italia"] .slide[data-i="0"] { background-image: url('../images/opt/hero-1.webp'); --mpos: 58%; }
   html[data-opt="italia"] .slide[data-i="1"] { background-image: url('../images/opt/hero-2.webp'); --mpos: 77%; filter: none; }
-  html[data-opt="italia"] .slide[data-i="2"] { background-image: url('../images/opt/hero-3f.webp'); --mpos: 78%; }
+  html[data-opt="italia"] .slide[data-i="2"] { background-image: url('../images/opt/hero-4.webp'); --mpos: 60%; }
   html[data-opt="italia"] .thumb .tpic { background: center / cover no-repeat; filter: none; }
   html[data-opt="italia"] .thumb[data-i="0"] .tpic { background-image: url('../images/opt/hero-1-m.webp'); }
   html[data-opt="italia"] .thumb[data-i="1"] .tpic { background-image: url('../images/opt/hero-2-m.webp'); }
-  html[data-opt="italia"] .thumb[data-i="2"] .tpic { background-image: url('../images/opt/hero-3f-m.webp'); }
+  html[data-opt="italia"] .thumb[data-i="2"] .tpic { background-image: url('../images/opt/hero-4-m.webp'); }
   @media (max-width: 809px) {
     html[data-opt="italia"] .slide { background-position: var(--mpos, 50%) center; }
     html[data-opt="italia"] .slide[data-i="0"] { background-image: url('../images/opt/hero-1-m.webp'); }
     html[data-opt="italia"] .slide[data-i="1"] { background-image: url('../images/opt/hero-2-m.webp'); }
-    html[data-opt="italia"] .slide[data-i="2"] { background-image: url('../images/opt/hero-3f-m.webp'); }
+    html[data-opt="italia"] .slide[data-i="2"] { background-image: url('../images/opt/hero-4-m.webp'); }
   }
   /* Od pierwszej klatki do startu intro hero jest ukryte (klasa pre z head), żeby nie mignęło przed animacją */
   html.pre #word, html.pre #ui, html.pre #nav { visibility: hidden; }
