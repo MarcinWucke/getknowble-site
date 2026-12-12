@@ -625,3 +625,7 @@
   @keyframes kn-hero-out { from { opacity: 1; scale: 1; } to { opacity: .2; scale: 1.03; } }
   @keyframes kn-grow { from { scale: var(--s0, .9); clip-path: inset(0 round var(--r0, 60px)); } to { scale: 1; clip-path: inset(0 round 0px); } }
   @keyframes kn-par { from { translate: 0 -15%; } to { translate: 0 15%; } }
+  /* Drganie przypiętych tekstów pod koniec przewijania (Marcin 2026-12-12): strona i przypięty element przesuwały się o ułamki piksela
+     w przeciwne strony i były zaokrąglane osobno (-3047,5 / +433,499), więc tekst skakał o 1 px; własne warstwy przesuwają się bez zaokrąglania */
+  html:not(.touch) #smooth-content { will-change: transform; }
+  html:not(.touch) .pin-spacer > * { will-change: transform; }
