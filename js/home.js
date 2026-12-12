@@ -295,6 +295,10 @@ if (TOUCH) { document.documentElement.classList.add('touch');
    drgał o 1 px pod koniec przewijania; w Firefoksie bez ScrollSmoother: jego własne płynne przewijanie, przypięcia przez position: fixed */
 const FIREFOX = /firefox/i.test(navigator.userAgent);
 if (FIREFOX) document.documentElement.classList.add('ff');
+// Firefox (Marcin 2026-12-13): ruch hero przy przewijaniu w CSS (animation-timeline), liczony razem z przewinięciem strony;
+// ze skryptu zdjęcie i napisy szły klatkę za przewijaniem i drgały (to samo dzieje się w Firefoksie na Casa Momo)
+const FF_CSS = FIREFOX && !TOUCH && !reduce && CSS.supports('animation-timeline: view()');
+if (FF_CSS) document.documentElement.classList.add('ff-css');
 var smoother = (reduce || FIREFOX) ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: false });  /* jak Casa Momo (Lenis: smoothWheel, bez syncTouch): na dotyku natywne przewijanie */
 // Firefox: płynne kółko jak Lenis w Casa Momo (smoothWheel, lerp 0.1), ale przewija prawdziwe okno, więc przypięcia (fixed) nie drgają
 if (FIREFOX && !reduce && !TOUCH) {
@@ -349,10 +353,10 @@ if (reduce) {
   // 1b. Zdjęcie w hero jedzie wolniej niż strona: przesuwa się w dół o 15% wysokości ekranu, gdy hero wyjeżdża
   // na dotyku bez przesuwania i skalowania: Safari liczy je za przewijaniem, więc zdjęcia skakały (zostaje samo gaśnięcie)
   // na dotyku te ruchy robi CSS (animation-timeline): Safari liczy je razem z przewijaniem, bez skryptu
-  if (!TOUCH_CSS) gsap.to('.slide', { y: () => SVH() * .15, ease: 'none',
+  if (!TOUCH_CSS && !FF_CSS) gsap.to('.slide', { y: () => SVH() * .15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   // 2. Hero przy wyjeżdżaniu: gaśnie do 20% i rośnie do 103%, krok w krok z przewijaniem
-  if (!TOUCH_CSS) gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
+  if (!TOUCH_CSS && !FF_CSS) gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // 3. Mały napis KNOWBLE w pasku: pojawia się raz, gdy wielkie KNOW zniknie (przenikanie 0,5 s)
   ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(SVH() * .6) + ' top',
