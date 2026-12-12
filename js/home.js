@@ -286,11 +286,36 @@ if (TOUCH_CSS) { document.documentElement.classList.add('touch-css');
 if (TOUCH) { document.documentElement.classList.add('touch');
   const setFh = () => document.documentElement.style.setProperty('--fh', document.querySelector('footer.foot').offsetHeight + 'px');
   setFh(); addEventListener('resize', setFh); document.fonts.ready.then(() => { setFh(); ScrollTrigger.refresh(); }); }
-var smoother = reduce ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: false });  /* jak Casa Momo (Lenis: smoothWheel, bez syncTouch): na dotyku natywne przewijanie */
+/* Firefox (Marcin 2026-12-12): dociąga każdą warstwę do pełnego piksela osobno, więc przypięty tekst (przesuwany skryptem w przeciwną stronę)
+   drgał o 1 px pod koniec przewijania; w Firefoksie bez ScrollSmoother: jego własne płynne przewijanie, przypięcia przez position: fixed */
+const FIREFOX = /firefox/i.test(navigator.userAgent);
+if (FIREFOX) document.documentElement.classList.add('ff');
+var smoother = (reduce || FIREFOX) ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: false });  /* jak Casa Momo (Lenis: smoothWheel, bez syncTouch): na dotyku natywne przewijanie */
+// Firefox: płynne kółko jak Lenis w Casa Momo (smoothWheel, lerp 0.1), ale przewija prawdziwe okno, więc przypięcia (fixed) nie drgają
+if (FIREFOX && !reduce && !TOUCH) {
+  let target = scrollY, cur = scrollY, running = false, last = 0, ours = false;
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const step = t => {
+    const dt = Math.min((t - last) / 1000, .05); last = t;
+    cur += (target - cur) * (1 - Math.exp(-6 * dt));
+    if (Math.abs(target - cur) < .5) { cur = target; running = false; }
+    ours = true; scrollTo(0, cur);
+    if (running) requestAnimationFrame(step);
+  };
+  addEventListener('wheel', e => {
+    if (locked || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const d = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    e.preventDefault();
+    if (!running) cur = target = scrollY;
+    target = Math.max(0, Math.min(maxY(), target + d));
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+  }, { passive: false });
+  addEventListener('scroll', () => { if (ours) { ours = false; return; } if (!running) cur = target = scrollY; }, { passive: true });
+}
 // Linki w pasku: przewijanie do sekcji przez smoother
 document.querySelectorAll('.bar a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.querySelector(a.getAttribute('href')); if (!t) return;
-  e.preventDefault(); smoother ? smoother.scrollTo(t, true, 'top top') : t.scrollIntoView();
+  e.preventDefault(); smoother ? smoother.scrollTo(t, true, 'top top') : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }));
 // Słowa zdania pod hero: dzielimy na spany
 document.querySelectorAll('.statement .ln').forEach(ln => { ln.innerHTML = ln.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' '); });
