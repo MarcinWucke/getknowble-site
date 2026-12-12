@@ -271,7 +271,16 @@ addEventListener('pageshow', e => { if (e.persisted) { tl && tl.progress(1); doc
 // ---------- Ruch przy przewijaniu (zmierzony na Casa Momo) ----------
 // 1. Wygładzone przewijanie: strona dogania kółko w ok. 1 s (u nich Lenis, ~8% drogi na klatkę).
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-var smoother = reduce ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: .1, normalizeScroll: true });  /* Marcin 2026-12-12: na iPhonie przewijanie i animacje w tej samej klatce, nic nie skacze */
+// pasek adresu w Safari zmienia wysokość okna: ScrollTrigger go ignoruje, a ruch liczymy od stałej wysokości ekranu
+ScrollTrigger.config({ ignoreMobileResize: true });
+let stableH = document.documentElement.clientHeight, stableW = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== stableW) { stableW = innerWidth; stableH = document.documentElement.clientHeight; } });
+const SVH = () => stableH;
+const TOUCH = matchMedia('(pointer: coarse)').matches && !reduce;
+if (TOUCH) { document.documentElement.classList.add('touch');
+  const setFh = () => document.documentElement.style.setProperty('--fh', document.querySelector('footer.foot').offsetHeight + 'px');
+  setFh(); addEventListener('resize', setFh); document.fonts.ready.then(() => { setFh(); ScrollTrigger.refresh(); }); }
+var smoother = reduce ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: false });  /* jak Casa Momo (Lenis: smoothWheel, bez syncTouch): na dotyku natywne przewijanie */
 // Linki w pasku: przewijanie do sekcji przez smoother
 document.querySelectorAll('.bar a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.querySelector(a.getAttribute('href')); if (!t) return;
@@ -291,24 +300,25 @@ document.querySelectorAll('.paper').forEach(sec => ScrollTrigger.create({
   trigger: sec, start: 'top 40px', end: 'bottom 40px',
   onToggle: self => barEl.classList.toggle('on-light', self.isActive) }));
 // Stopka wjeżdża na nieruchome zdjęcie: przypinamy sekcję zamknięcia na czas przewijania stopki
-if (!reduce) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
+// na dotyku obraz przykleja się przez CSS sticky (jak przypięcia w Casa Momo), skryptem tylko z myszą
+if (!reduce && !TOUCH) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
 const markEl = document.getElementById('mark');
 
 if (reduce) {
   gsap.set('.statement .w', { opacity: 1 });
   // ograniczony ruch: mały znak w pasku pokazuje się bez animacji dopiero, gdy wielkie KNOW zjedzie z ekranu (nie nachodzi na nie)
-  ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(innerHeight * .6) + ' top',
+  ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(SVH() * .6) + ' top',
     onToggle: st => gsap.set(markEl, { autoAlpha: st.isActive || st.progress > 0 ? 1 : 0 }) });
 } else {
   // 1b. Zdjęcie w hero jedzie wolniej niż strona: przesuwa się w dół o 15% wysokości ekranu, gdy hero wyjeżdża
   // na dotyku bez przesuwania i skalowania: Safari liczy je za przewijaniem, więc zdjęcia skakały (zostaje samo gaśnięcie)
-  gsap.to('.slide', { y: () => innerHeight * .15, ease: 'none',
+  gsap.to('.slide', { y: () => SVH() * .15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   // 2. Hero przy wyjeżdżaniu: gaśnie do 20% i rośnie do 103%, krok w krok z przewijaniem
   gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // 3. Mały napis KNOWBLE w pasku: pojawia się raz, gdy wielkie KNOW zniknie (przenikanie 0,5 s)
-  ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(innerHeight * .6) + ' top',
+  ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(SVH() * .6) + ' top',
     onEnter: () => gsap.to(markEl, { autoAlpha: 1, duration: .5, ease: 'power1.inOut', overwrite: true }),
     onLeaveBack: () => gsap.to(markEl, { autoAlpha: 0, duration: .5, ease: 'power1.inOut', overwrite: true }) });
   // 4. Zdanie (Casa Momo, kod komponentu Paragraph): każdy akapit liczy własny postęp od chwili, gdy jego góra
@@ -336,7 +346,7 @@ if (reduce) {
     const corners = () => {
       const w = el.offsetWidth, h = el.offsetHeight, ph = PHONE(); if (!w) return;
       const f = el.getBoundingClientRect().width / w; let p;
-      if (ph) { const r = el.getBoundingClientRect(); p = gsap.utils.clamp(0, 1, (innerHeight - (r.top + r.height / 2 - h / 2)) / Math.max(1, h)); }
+      if (ph) { const r = el.getBoundingClientRect(); p = gsap.utils.clamp(0, 1, (SVH() - (r.top + r.height / 2 - h / 2)) / Math.max(1, h)); }
       else p = gsap.utils.clamp(0, 1, (f - .5) / .5);
       let g = (ph ? p >= 1 : f >= .996) ? 0 : 2000 * (1 - p); if (g < .05) g = 0;
       let rad = g / Math.max(f, .05);
