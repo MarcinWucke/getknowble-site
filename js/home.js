@@ -292,6 +292,9 @@ document.querySelectorAll('.paper').forEach(sec => ScrollTrigger.create({
   onToggle: self => barEl.classList.toggle('on-light', self.isActive) }));
 // Stopka wjeżdża na nieruchome zdjęcie: przypinamy sekcję zamknięcia na czas przewijania stopki
 const TOUCH = matchMedia('(pointer: coarse)').matches;  /* iPhone, iPad: natywne przewijanie, bez przypinania obrazu z ramą */
+if (TOUCH && !reduce) { document.documentElement.classList.add('touch');
+  const setFh = () => document.documentElement.style.setProperty('--fh', document.querySelector('footer.foot').offsetHeight + 'px');
+  setFh(); addEventListener('resize', setFh); document.fonts.ready.then(() => { setFh(); ScrollTrigger.refresh(); }); }
 if (!reduce && !TOUCH) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
 const markEl = document.getElementById('mark');
 
@@ -302,10 +305,11 @@ if (reduce) {
     onToggle: st => gsap.set(markEl, { autoAlpha: st.isActive || st.progress > 0 ? 1 : 0 }) });
 } else {
   // 1b. Zdjęcie w hero jedzie wolniej niż strona: przesuwa się w dół o 15% wysokości ekranu, gdy hero wyjeżdża
-  gsap.to('.slide', { y: () => innerHeight * .15, ease: 'none',
+  // na dotyku bez przesuwania i skalowania: Safari liczy je za przewijaniem, więc zdjęcia skakały (zostaje samo gaśnięcie)
+  if (!TOUCH) gsap.to('.slide', { y: () => innerHeight * .15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   // 2. Hero przy wyjeżdżaniu: gaśnie do 20% i rośnie do 103%, krok w krok z przewijaniem
-  gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
+  gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: TOUCH ? 1 : 1.03, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // 3. Mały napis KNOWBLE w pasku: pojawia się raz, gdy wielkie KNOW zniknie (przenikanie 0,5 s)
   ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(innerHeight * .6) + ' top',

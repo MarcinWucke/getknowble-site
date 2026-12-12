@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/1ez2isi2nabz8.css","style"]
+:HL["/_next/static/chunks/1guthibz6gjj7.css","style"]
 :HL["/css/fonts.css","style"]
 :HL["/css/home.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"8hMIxgV4GYMhR6H4hIBry","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ME_0oLYGsxMtIPXO8flUt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
