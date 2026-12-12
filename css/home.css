@@ -615,3 +615,15 @@
   html.touch .close-frame { position: sticky; top: 0; height: 100vh; height: 100svh; container-type: size; }
   html.touch .close::after { content: ""; display: block; height: var(--fh, 100svh); }
   html.touch footer.foot { margin-top: calc(-1 * var(--fh, 100svh)); }
+  /* Dotyk: ruch hero i zdjęcia pod hero w CSS (animation-timeline), liczony przez Safari razem z przewijaniem.
+     Te same zakresy co w skrypcie: hero od góry do wyjazdu, zdjęcie rośnie od wejścia do pełnego wejścia, obraz w środku -15% -> 15% */
+  html.touch-css .hero { view-timeline: --kn-hero block; }
+  html.touch-css .slide { animation: kn-hero-par linear both; animation-timeline: --kn-hero; animation-range: exit 0% exit 100%; }
+  html.touch-css #image, html.touch-css #word, html.touch-css .copy { animation: kn-hero-out linear both; animation-timeline: --kn-hero; animation-range: exit 0% exit 100%; }
+  html.touch-css .reveal { view-timeline: --kn-rev block; }
+  html.touch-css .reveal .frame { animation: kn-grow linear both; animation-timeline: --kn-rev; animation-range: entry 0% entry 100%; }
+  html.touch-css #frameInner { animation: kn-par linear both; animation-timeline: --kn-rev; animation-range: cover 0% cover 100%; }
+  @keyframes kn-hero-par { from { translate: 0 0; } to { translate: 0 15svh; } }
+  @keyframes kn-hero-out { from { opacity: 1; scale: 1; } to { opacity: .2; scale: 1.03; } }
+  @keyframes kn-grow { from { scale: var(--s0, .9); clip-path: inset(0 round var(--r0, 60px)); } to { scale: 1; clip-path: inset(0 round 0px); } }
+  @keyframes kn-par { from { translate: 0 -15%; } to { translate: 0 15%; } }

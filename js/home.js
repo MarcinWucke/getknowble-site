@@ -277,6 +277,12 @@ let stableH = document.documentElement.clientHeight, stableW = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== stableW) { stableW = innerWidth; stableH = document.documentElement.clientHeight; } });
 const SVH = () => stableH;
 const TOUCH = matchMedia('(pointer: coarse)').matches && !reduce;
+const TOUCH_CSS = TOUCH && CSS.supports('animation-timeline: view()');
+if (TOUCH_CSS) { document.documentElement.classList.add('touch-css');
+  // start zdjęcia pod hero jak w skrypcie: skala 0,5 (telefon 0,9), promień rogów 0,4 krótszego boku (telefon 0,2)
+  const setGrow = () => { const f = document.getElementById('frame'), ph = document.documentElement.clientWidth < 810;
+    f.style.setProperty('--s0', ph ? .9 : .5); f.style.setProperty('--r0', Math.round(Math.min(f.offsetWidth, f.offsetHeight) * (ph ? .2 : .4)) + 'px'); };
+  setGrow(); addEventListener('resize', setGrow); }
 if (TOUCH) { document.documentElement.classList.add('touch');
   const setFh = () => document.documentElement.style.setProperty('--fh', document.querySelector('footer.foot').offsetHeight + 'px');
   setFh(); addEventListener('resize', setFh); document.fonts.ready.then(() => { setFh(); ScrollTrigger.refresh(); }); }
@@ -312,10 +318,11 @@ if (reduce) {
 } else {
   // 1b. Zdjęcie w hero jedzie wolniej niż strona: przesuwa się w dół o 15% wysokości ekranu, gdy hero wyjeżdża
   // na dotyku bez przesuwania i skalowania: Safari liczy je za przewijaniem, więc zdjęcia skakały (zostaje samo gaśnięcie)
-  gsap.to('.slide', { y: () => SVH() * .15, ease: 'none',
+  // na dotyku te ruchy robi CSS (animation-timeline): Safari liczy je razem z przewijaniem, bez skryptu
+  if (!TOUCH_CSS) gsap.to('.slide', { y: () => SVH() * .15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   // 2. Hero przy wyjeżdżaniu: gaśnie do 20% i rośnie do 103%, krok w krok z przewijaniem
-  gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
+  if (!TOUCH_CSS) gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // 3. Mały napis KNOWBLE w pasku: pojawia się raz, gdy wielkie KNOW zniknie (przenikanie 0,5 s)
   ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(SVH() * .6) + ' top',
@@ -360,10 +367,10 @@ if (reduce) {
     ScrollTrigger.create({ trigger: trig, start: 'top bottom', end: 'bottom top', onUpdate: corners, onRefresh: corners,
       onToggle: st => { gsap.ticker.remove(tick); if (st.isActive) gsap.ticker.add(tick); else corners(); } });
   };
-  grow(frame, '#reveal');
+  if (!TOUCH_CSS) grow(frame, '#reveal');
   // obraz z ramą bez wzrostu (Marcin 2026-12-12: jak przed zmianą); stoi przypięty, a stopka na niego wjeżdża
   // ParallaxImage (kod): warstwa -15% -> +15% przez cały przejazd ramki przez ekran
-  gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
+  if (!TOUCH_CSS) gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
     scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom top', scrub: true } });
   // 6. Wyjście pod paskiem (Casa Momo, kod): akapit i zdjęcie gasną do 60% w miarę, jak ich wysokość
   //    przechodzi pod dolną krawędź paska
