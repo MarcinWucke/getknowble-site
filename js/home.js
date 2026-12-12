@@ -161,7 +161,7 @@ function unlock() {
 function play() {
   measureCap();
   reset();
-  if (reduce) { gsap.set(aLetter, { autoAlpha: 1 }); image.style.clipPath = clip(1); gsap.set([ui, nav], { autoAlpha: 1 }); return unlock(); }
+  if (reduce) { gsap.set(aLetter, { autoAlpha: 1 }); image.style.clipPath = clip(1); gsap.set([ui, nav], { autoAlpha: 1 }); document.documentElement.classList.remove('pre'); return unlock(); }
   const k = know.getBoundingClientRect(), b = ble.getBoundingClientRect();
   const gap = parseFloat(getComputedStyle(word).fontSize) * 0.06; /* nasz wyjątek: KNOWBLE czyta się jak jedno słowo */
   const startL = (VW() - (k.width + gap + b.width)) / 2;
@@ -198,6 +198,7 @@ function play() {
     .call(unlock, null, T_CORNER + 1.5)
   // nasze: brakujące A wraca, gdy wszystko już stoi
     .fromTo(aLetter, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1, ease: 'power1.inOut' }, T_CORNER + 2);
+  document.documentElement.classList.remove('pre');
 }
 
 const OPT = n => (window.__BASE__ || '') + '/images/opt/' + n + (innerWidth < 810 ? '-m' : '') + '.webp';
@@ -224,10 +225,10 @@ function animateSlides(next, prev) {
   const py = el => 40 / (el.offsetHeight || innerHeight) * 100;   // 40 px jako yPercent: y zostaje dla paralaksy przy przewijaniu
   if (o) { gsap.killTweensOf(o, 'autoAlpha,scale,yPercent,zIndex');
     // stare zdjęcie zostaje w pełni widoczne pod nowym (bez przyciemnienia w połowie przejścia), znika dopiero po jego wejściu
-    gsap.fromTo(o, { autoAlpha: 1, zIndex: 1 }, { scale: 1, yPercent: -py(o), duration: 1.2, ease: 'power2.inOut' });
-    gsap.set(o, { autoAlpha: 0, delay: 1.25 }); }
+    gsap.fromTo(o, { autoAlpha: 1, zIndex: 1 }, { scale: 1, yPercent: -py(o), duration: 1.6, ease: 'sine.inOut' });
+    gsap.set(o, { autoAlpha: 0, delay: 1.65 }); }
   if (w) { gsap.killTweensOf(w, 'autoAlpha,scale,yPercent,zIndex');
-    gsap.fromTo(w, { autoAlpha: 0, scale: 1.1, yPercent: py(w), zIndex: 2 }, { autoAlpha: 1, scale: 1.05, yPercent: 0, duration: 1, delay: .2, ease: 'power2.inOut' }); }
+    gsap.fromTo(w, { autoAlpha: 0, scale: 1.1, yPercent: py(w), zIndex: 2 }, { autoAlpha: 1, scale: 1.05, yPercent: 0, duration: 1.6, ease: 'sine.inOut' }); }
 }
 function showSlide(i) {
   if (i === cur && autoOn) { playProgress(); return; }
@@ -321,25 +322,29 @@ if (reduce) {
   //    dojdzie do dołu ekranu. Rogi liczy ich ScrollRadius: gładka ścieżka (wygładzenie 0,8), promień z postępu,
   //    poprawiony o skalę i ograniczony do 0,8 krótszego boku / 2 (telefon: połowa tego); znika przy skali 0,996.
   const PHONE = () => document.documentElement.clientWidth < 810;
-  gsap.fromTo(frame, { scale: () => PHONE() ? .9 : .5 }, { scale: 1, ease: 'none', immediateRender: true,
-    scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
-  let lastClip = '';
-  const corners = () => {
-    const w = frame.offsetWidth, h = frame.offsetHeight, ph = PHONE(); if (!w) return;
-    const f = frame.getBoundingClientRect().width / w; let p;
-    if (ph) { const r = frame.getBoundingClientRect(); p = gsap.utils.clamp(0, 1, (innerHeight - (r.top + r.height / 2 - h / 2)) / Math.max(1, h)); }
-    else p = gsap.utils.clamp(0, 1, (f - .5) / .5);
-    let g = (ph ? p >= 1 : f >= .996) ? 0 : 2000 * (1 - p); if (g < .05) g = 0;
-    let rad = g / Math.max(f, .05);
-    if (rad > 0) { rad = Math.min(rad, Math.min(w, h) / 2 * .8 * (ph ? .5 : 1)) * (1 - p); if (rad < .05) rad = 0; }
-    if (rad > 0) { const e = Math.max(f, .05); rad = Math.max(.25, Math.round(rad * e * 4) / 4) / e; }
-    const clip = rad === 0 ? 'none' : smoothPath(w, h, rad, .8);
-    if (clip !== lastClip) { frame.style.clipPath = clip; lastClip = clip; }
+  const grow = (el, trig) => {
+    gsap.fromTo(el, { scale: () => PHONE() ? .9 : .5 }, { scale: 1, ease: 'none', immediateRender: true,
+      scrollTrigger: { trigger: trig, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+    let lastClip = '';
+    const corners = () => {
+      const w = el.offsetWidth, h = el.offsetHeight, ph = PHONE(); if (!w) return;
+      const f = el.getBoundingClientRect().width / w; let p;
+      if (ph) { const r = el.getBoundingClientRect(); p = gsap.utils.clamp(0, 1, (innerHeight - (r.top + r.height / 2 - h / 2)) / Math.max(1, h)); }
+      else p = gsap.utils.clamp(0, 1, (f - .5) / .5);
+      let g = (ph ? p >= 1 : f >= .996) ? 0 : 2000 * (1 - p); if (g < .05) g = 0;
+      let rad = g / Math.max(f, .05);
+      if (rad > 0) { rad = Math.min(rad, Math.min(w, h) / 2 * .8 * (ph ? .5 : 1)) * (1 - p); if (rad < .05) rad = 0; }
+      if (rad > 0) { const e = Math.max(f, .05); rad = Math.max(.25, Math.round(rad * e * 4) / 4) / e; }
+      const clip = rad === 0 ? 'none' : smoothPath(w, h, rad, .8);
+      if (clip !== lastClip) { el.style.clipPath = clip; lastClip = clip; }
+    };
+    // rogi liczymy co klatkę tylko wtedy, gdy zdjęcie jest na ekranie
+    const tick = () => corners();
+    ScrollTrigger.create({ trigger: trig, start: 'top bottom', end: 'bottom top', onUpdate: corners, onRefresh: corners,
+      onToggle: st => { gsap.ticker.remove(tick); if (st.isActive) gsap.ticker.add(tick); else corners(); } });
   };
-  // rogi liczymy co klatkę tylko wtedy, gdy zdjęcie jest na ekranie (wcześniej odczyt pozycji szedł co klatkę przez całą stronę)
-  const cornersTick = () => corners();
-  ScrollTrigger.create({ trigger: '#reveal', start: 'top bottom', end: 'bottom top', onUpdate: corners, onRefresh: corners,
-    onToggle: st => { gsap.ticker.remove(cornersTick); if (st.isActive) gsap.ticker.add(cornersTick); else corners(); } });
+  grow(frame, '#reveal');
+  grow(document.getElementById('closeFrame'), '.close');
   // ParallaxImage (kod): warstwa -15% -> +15% przez cały przejazd ramki przez ekran
   gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
     scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom top', scrub: true } });

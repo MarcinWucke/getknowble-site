@@ -389,7 +389,9 @@
   /* ---------- SEKCJA 9: zamknięcie i stopka (styl Delta: szklany panel na zdjęciu) ---------- */
   /* Zamknięcie: zdjęcie z ramą. Scena ma proporcje zdjęcia i zawsze wypełnia ekran (jak cover),
      więc napis można przypiąć do miejsc na zdjęciu w procentach. */
-  .close { position: relative; height: 100vh; overflow: hidden; color: var(--fg); container-type: size; }
+  .close { position: relative; height: 100vh; overflow: hidden; color: var(--fg); container-type: size; background: #FFFFFF; }
+  /* Marcin 2026-12-12: obraz z ramą rośnie jak zdjęcie pod hero (skala 0,5 -> 1, rogi się prostują) */
+  .close-frame { position: absolute; inset: 0; overflow: clip; transform-origin: 50% 50%; background: #17120F; }
   /* Bez translate(-50%): pozycja w całych pikselach, a scena jest jedną warstwą,
      więc napis i rama przesuwają się razem i nic nie drga przy przewijaniu. */
   /* kadr niżej (Marcin): u góry ucina 12% nadmiaru zamiast połowy, więc rama mieści się w całości */
@@ -564,7 +566,7 @@
   .mkl-end .tx-btns { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
   .tx-end { height: 0; margin-top: calc(-50vh + 350px); }  /* tekst po lewej kończy się ok. 176 px nad ramą */
   .mkl-end .mkl-n::before { content: '(05)'; visibility: hidden; }  /* bez numeru, ale w tej samej kolumnie co punkty */
-  @media (max-width: 809px) { .tx-end { margin-top: 4rem; } }
+  @media (max-width: 809px) { .tx-end { margin-top: 0; height: 4rem; } }  /* odstęp w bieli, nie przez margines (inaczej prześwituje ciemne tło nad obrazem) */
   /* Mozaika 3 zdjęć (Marcin 2026-12-12): duże pionowe po lewej, średnie poziome po prawej u góry, małe kwadratowe niżej;
      każde wyłania się z maski i przesuwa w swoim tempie */
   .mosaic { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2vw; padding: 0 4vw 0; margin-top: -97px; }  /* 176 px pod tekstem Our work */
@@ -588,3 +590,23 @@
     font-family: var(--head); font-weight: 400; font-size: var(--fs-1); line-height: 1; letter-spacing: -.02em; color: #EDE4D6;
     text-shadow: 0 1px 24px rgba(23, 18, 15, .25); }
   @media (max-width: 809px) { .reveal-say { top: 14%; font-size: 34px; } }
+  /* Zdjęcia hero od pierwszej klatki, bez gradientowego placeholdera i bez czekania na skrypt (Marcin 2026-12-12) */
+  html[data-opt="italia"] .pic { background: #17120F; }
+  html[data-opt="italia"] .slide .ph { display: none; }
+  html[data-opt="italia"] .slide { background-size: cover; background-repeat: no-repeat; background-position: center; }
+  html[data-opt="italia"] .slide[data-i="0"] { background-image: url('../images/opt/hero-1.webp'); --mpos: 58%; }
+  html[data-opt="italia"] .slide[data-i="1"] { background-image: url('../images/opt/hero-2.webp'); --mpos: 77%; filter: none; }
+  html[data-opt="italia"] .slide[data-i="2"] { background-image: url('../images/opt/hero-3f.webp'); --mpos: 78%; }
+  html[data-opt="italia"] .thumb .tpic { background: center / cover no-repeat; filter: none; }
+  html[data-opt="italia"] .thumb[data-i="0"] .tpic { background-image: url('../images/opt/hero-1-m.webp'); }
+  html[data-opt="italia"] .thumb[data-i="1"] .tpic { background-image: url('../images/opt/hero-2-m.webp'); }
+  html[data-opt="italia"] .thumb[data-i="2"] .tpic { background-image: url('../images/opt/hero-3f-m.webp'); }
+  @media (max-width: 809px) {
+    html[data-opt="italia"] .slide { background-position: var(--mpos, 50%) center; }
+    html[data-opt="italia"] .slide[data-i="0"] { background-image: url('../images/opt/hero-1-m.webp'); }
+    html[data-opt="italia"] .slide[data-i="1"] { background-image: url('../images/opt/hero-2-m.webp'); }
+    html[data-opt="italia"] .slide[data-i="2"] { background-image: url('../images/opt/hero-3f-m.webp'); }
+  }
+  /* Od pierwszej klatki do startu intro hero jest ukryte (klasa pre z head), żeby nie mignęło przed animacją */
+  html.pre #word, html.pre #ui, html.pre #nav { visibility: hidden; }
+  html.pre #image { clip-path: inset(50% 50% 50% 50%); }
