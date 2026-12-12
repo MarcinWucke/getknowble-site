@@ -1,0 +1,50 @@
+/* Generowane przez scripts/port_prototype.py z prototypu: przyciski (Link Roll) i kursor jak na stronie głównej */
+/* Przyciski jak w Casa Momo (kod: Link Roll + Button): po najechaniu każda litera wyjeżdża w górę, a jej kopia
+     wjeżdża od dołu; 0,7 s, krzywa (.52, 0, 0, 1), kolejne litery co 0,01 s */
+  .roll { display: inline-block; position: relative; overflow: hidden; white-space: nowrap; vertical-align: top; }
+  .roll .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .roll .ch { display: inline-block; position: relative; white-space: pre; }
+  .roll .ch > i { font-style: normal; }
+  .roll .ch .h { visibility: hidden; }
+  .roll .ch .c1, .roll .ch .c2 { position: absolute; left: 0; top: 0; white-space: pre; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(var(--i) * 10ms); }
+  .roll .ch .c2 { transform: translateY(100%); }
+  a:hover .roll .c1, a:focus-visible .roll .c1 { transform: translateY(-100%); }
+  a:hover .roll .c2, a:focus-visible .roll .c2 { transform: none; }
+  /* strzałka w pudełku 12 x 12: stara wylatuje w prawo i w górę, nowa wjeżdża z lewego dołu (te same 0,7 s) */
+  .btn .arw { position: relative; width: 12px; height: 12px; overflow: clip; flex: none; }
+  .btn .arw svg { position: absolute; left: 1px; top: 1px; transition: transform .7s cubic-bezier(.52, 0, 0, 1); }
+  .btn .arw .a2 { transform: translate(-11px, 11px); }
+  .btn:hover .arw .a1, .btn:focus-visible .arw .a1 { transform: translate(11px, -11px); }
+  .btn:hover .arw .a2, .btn:focus-visible .arw .a2 { transform: none; }
+  /* róg przycisku: 2 px -> 4 px w kształcie superelipsy 1,8 (bez obsługi corner-shape: 4 px x 0,634) */
+  .btn:hover { border-radius: 4px; corner-shape: superellipse(1.8); }
+  @supports not (corner-shape: superellipse(1.8)) { .btn:hover { border-radius: 2.54px; } }
+  @media (prefers-reduced-motion: reduce) { .roll .ch .c1, .roll .ch .c2, .btn .arw svg { transition-duration: 0s; transition-delay: 0s; } }
+  /* Kursor jak Morph Cursor w Casa Momo (kod): kropka 12 px w kolorze tekstu, mieszanie „difference”;
+     nad linkiem i przyciskiem koło 46 px o 22% kryciu; tylko mysz i od 810 px szerokości */
+  .cur { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: difference; }
+  .cur-dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: #EDE4D6; opacity: 0;
+    transition: opacity .35s cubic-bezier(.52, 0, 0, 1) .06s, background-color .35s cubic-bezier(.52, 0, 0, 1) .06s; }
+  .cur.is-dot .cur-dot { opacity: 1; }
+  .cur.is-link .cur-dot { opacity: 1; background: rgba(237, 228, 214, .22); }
+  @media (max-width: 809.98px) { .cur { display: none !important; } }
+  @media (pointer: fine) and (min-width: 810px) { html.has-cur, html.has-cur * { cursor: none !important; } }
+/* etykieta kursora jak „Apartment Details ↗” w Casa Momo: ciemny prostokąt (róg 2 px), litery i strzałka się przewijają */
+  .cur-lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: #EDE4D6; font-size: 17px; line-height: 1.2;
+    white-space: nowrap; visibility: hidden; transform: translate(-50%, -50%); }
+  .cur.is-label { mix-blend-mode: normal; }
+  .cur.is-label .cur-dot { opacity: 1; border-radius: 2px; background: #17120F; }
+  .cur.is-label .cur-lab { visibility: visible; }
+  .cur-lab .ch { display: inline-block; position: relative; white-space: pre; overflow: hidden; vertical-align: top; }
+  .cur-lab .ch .h { visibility: hidden; font-style: normal; }
+  .cur-lab .ch .c1, .cur-lab .ch .c2 { position: absolute; left: 0; top: 0; font-style: normal; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(var(--i) * 10ms); }
+  .cur-lab .ch .c2 { transform: translateY(100%); }
+  .cur-lab .arw { position: relative; width: 12px; height: 12px; overflow: clip; flex: none; }
+  .cur-lab .arw svg { position: absolute; left: 1px; top: 1px; transition: transform .7s cubic-bezier(.52, 0, 0, 1); }
+  .cur-lab .arw .a2 { transform: translate(-11px, 11px); }
+  .cur.is-label.go .cur-lab .c1 { transform: translateY(-100%); }
+  .cur.is-label.go .cur-lab .c2 { transform: none; }
+  .cur.is-label.go .cur-lab .a1 { transform: translate(11px, -11px); }
+  .cur.is-label.go .cur-lab .a2 { transform: none; }
+  .cur-lab.snap * { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { .cur-lab .ch .c1, .cur-lab .ch .c2, .cur-lab .arw svg { transition: none; } }
