@@ -2,6 +2,26 @@
 (function () {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const run = () => {
+(function mobileMenu() {
+  // Menu na telefonie (Casa Momo, kod Mobile Menu): stuknięcie otwiera ekran w kolorze sekcji pod paskiem (klasa on-light paska)
+  const btn = document.getElementById('mmBtn'), panel = document.getElementById('mmenu');
+  if (!btn || !panel) return;
+  const head = btn.closest('header') || document.documentElement;
+  const stop = e => { if (head.classList.contains('mm-open')) e.preventDefault(); };
+  const set = open => {
+    head.classList.toggle('mm-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    panel.setAttribute('aria-hidden', String(!open));
+    if (open) panel.querySelector('a').focus({ preventScroll: true, focusVisible: false });
+  };
+  btn.addEventListener('click', () => set(!head.classList.contains('mm-open')));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('mm-open')) { set(false); btn.focus(); } });
+  addEventListener('touchmove', stop, { passive: false });
+  addEventListener('wheel', stop, { passive: false });
+  matchMedia('(min-width: 810px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
 (function morphCursor() {
   if (!matchMedia('(pointer: fine)').matches) return;
   const el = document.createElement('div'); el.className = 'cur'; el.setAttribute('aria-hidden', 'true');

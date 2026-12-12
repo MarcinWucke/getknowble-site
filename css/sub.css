@@ -48,3 +48,37 @@
   .cur.is-label.go .cur-lab .a2 { transform: none; }
   .cur-lab.snap * { transition: none !important; }
   @media (prefers-reduced-motion: reduce) { .cur-lab .ch .c1, .cur-lab .ch .c2, .cur-lab .arw svg { transition: none; } }
+/* Menu na telefonie (Casa Momo, kod Mobile Menu): przycisk Menu/Close w szkle, ekran w kolorze sekcji pod paskiem, linki wjeżdżają po kolei */
+  .mm-btn, .mmenu { display: none; }
+  @media (max-width: 809px) {
+    .bar .nav, header .nav { display: none !important; }
+    .mm-btn { display: inline-flex; align-items: center; position: absolute; z-index: 2; top: calc(var(--m, 16px) - 10px); right: var(--m, 16px);
+      height: var(--navh, 36px); padding: 0 12px; border: 0; border-radius: 2px; cursor: pointer; pointer-events: auto;
+      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-2, 18px); line-height: 1.2; color: #EDE4D6;
+      background: color-mix(in srgb, #EDE4D6 8%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      -webkit-tap-highlight-color: transparent; transition: color .5s cubic-bezier(.44, 0, .56, 1), background-color .5s cubic-bezier(.44, 0, .56, 1); }
+    .mm-t { display: inline-grid; overflow: hidden; }
+    .mm-t > span { grid-area: 1 / 1; transition: transform .7s cubic-bezier(.52, 0, 0, 1); }
+    .mm-t > span + span { transform: translateY(100%); }
+    .mm-open .mm-t > span:first-child { transform: translateY(-100%); }
+    .mm-open .mm-t > span + span { transform: none; }
+    .mmenu { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; visibility: hidden;
+      background: #17120F; color: #EDE4D6; transition: opacity .5s cubic-bezier(.44, 0, .56, 1), visibility 0s linear .5s; }
+    .mm-open .mmenu { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s cubic-bezier(.44, 0, .56, 1); }
+    .mmenu nav { position: absolute; left: var(--m, 16px); top: 27svh; display: flex; flex-direction: column; gap: 6px; }
+    .mmenu a { display: block; overflow: hidden; color: inherit; text-decoration: none; font-family: var(--body, inherit);
+      font-size: var(--fs-1, 36px); line-height: 1.2; padding-bottom: .06em; -webkit-tap-highlight-color: transparent; }
+    .mmenu a > span { display: block; transform: translateY(105%); transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
+    .mm-open .mmenu a > span { transform: none; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(.12s + var(--k) * .06s); }
+    /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */
+    .bar.on-light .mm-btn { color: #111111; background: color-mix(in srgb, #111111 8%, transparent); }
+    .bar.on-light .mmenu { background: #FFFFFF; color: #111111; }
+    .mm-open .mark { opacity: 1 !important; visibility: visible !important; }
+    /* podstrony: przycisk w pasku (flex), pasek nad ekranem menu */
+    header.mm-host { position: relative; z-index: 20; }
+    header.mm-host .mm-btn { position: relative; top: auto; right: auto; }
+  }
+  @media (max-width: 809px) and (prefers-reduced-motion: reduce) {
+    .mm-btn, .mm-t > span, .mmenu, .mmenu a > span, .mm-open .mmenu, .mm-open .mmenu a > span { transition: none !important; }
+  }
+  /* koniec menu na telefonie */
