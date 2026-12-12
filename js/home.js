@@ -376,9 +376,10 @@ if (reduce) {
   //    dojdzie do dołu ekranu. Rogi liczy ich ScrollRadius: gładka ścieżka (wygładzenie 0,8), promień z postępu,
   //    poprawiony o skalę i ograniczony do 0,8 krótszego boku / 2 (telefon: połowa tego); znika przy skali 0,996.
   const PHONE = () => document.documentElement.clientWidth < 810;
+  const FINE = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const grow = (el, trig) => {
     gsap.fromTo(el, { scale: () => PHONE() ? .9 : .5 }, { scale: 1, ease: 'none', immediateRender: true,
-      scrollTrigger: { trigger: trig, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: trig, start: 'top bottom', end: () => FINE() ? 'top top' : 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
     let lastClip = '';
     const corners = () => {
       const w = el.offsetWidth, h = el.offsetHeight, ph = PHONE(); if (!w) return;

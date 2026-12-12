@@ -682,6 +682,13 @@
     .mm-btn, .mm-t > span, .mmenu, .mmenu a > span, .mm-open .mmenu, .mm-open .mmenu a > span { transition: none !important; }
   }
   /* koniec menu na telefonie */
+  /* Trawa na komputerze (Marcin 2026-12-13): przy płynnym przewijaniu sekcja 100vh tylko przez chwilę
+     zakrywała cały ekran; jest wyższa o 30vh i rośnie do pełnego rozmiaru, gdy jej góra dojdzie do góry
+     ekranu, więc przez 30vh przewijania zdjęcie wypełnia cały widok */
+  @media (hover: hover) and (pointer: fine) {
+    .reveal { height: 130vh; }
+    .reveal-say { top: 17%; }
+  }
   /* Hero na dotyku sięga pod paski Safari (Marcin 2026-12-12): wysokość 100lvh, a napisy, BLE i miniatury
      podniesione o wysokość pasków, żeby zostały w widocznej części ekranu */
   @media (hover: none) and (pointer: coarse) {
