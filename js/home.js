@@ -223,9 +223,11 @@ function animateSlides(next, prev) {
   const sl = document.querySelectorAll('.slide'), w = sl[next], o = prev !== undefined ? sl[prev] : null;
   const py = el => 40 / (el.offsetHeight || innerHeight) * 100;   // 40 px jako yPercent: y zostaje dla paralaksy przy przewijaniu
   if (o) { gsap.killTweensOf(o, 'autoAlpha,scale,yPercent,zIndex');
-    gsap.fromTo(o, { autoAlpha: 1, zIndex: 1 }, { autoAlpha: 0, scale: 1, yPercent: -py(o), duration: 1, ease: 'power2.inOut' }); }
+    // stare zdjęcie zostaje w pełni widoczne pod nowym (bez przyciemnienia w połowie przejścia), znika dopiero po jego wejściu
+    gsap.fromTo(o, { autoAlpha: 1, zIndex: 1 }, { scale: 1, yPercent: -py(o), duration: 1.2, ease: 'power2.inOut' });
+    gsap.set(o, { autoAlpha: 0, delay: 1.25 }); }
   if (w) { gsap.killTweensOf(w, 'autoAlpha,scale,yPercent,zIndex');
-    gsap.fromTo(w, { autoAlpha: 0, scale: 1.1, yPercent: py(w), zIndex: 2 }, { autoAlpha: 1, scale: 1.05, yPercent: 0, duration: .75, delay: .25, ease: 'power2.inOut' }); }
+    gsap.fromTo(w, { autoAlpha: 0, scale: 1.1, yPercent: py(w), zIndex: 2 }, { autoAlpha: 1, scale: 1.05, yPercent: 0, duration: 1, delay: .2, ease: 'power2.inOut' }); }
 }
 function showSlide(i) {
   if (i === cur && autoOn) { playProgress(); return; }

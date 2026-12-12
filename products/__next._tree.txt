@@ -1,7 +1,6 @@
-:HL["/_next/static/chunks/14hl730ajq-oy.css","style"]
-:HL["/_next/static/chunks/1kgoikupmsc8_.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap","style"]
+:HL["/_next/static/chunks/2iqre_fzhcnfe.css","style"]
+:HL["/_next/static/chunks/2n68a_0sz7ga-.css","style"]
 :HL["/css/fonts.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"products","h":96,"c":"$Q2"}]]
-0:{"b":"9n2sL6Qkzj_D1TeJPbEdG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"X0JRRz-9KO4kyLTEaqS1j","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

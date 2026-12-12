@@ -146,7 +146,7 @@
   .thumb { all: unset; box-sizing: border-box; cursor: pointer; pointer-events: auto; width: 212px; padding-top: 14px; display: flex; gap: 12px; align-items: flex-start; color: var(--fg); position: relative; }
   .thumb::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--fg) 28%, transparent); transition: background .3s; }
   .thumb[aria-pressed="true"]::before { height: 2px; top: -.5px; background: var(--fg); }
-  .tpic { flex: none; width: 76px; height: 62px; border-radius: 2px; opacity: .6; transition: opacity .3s, transform .3s; }
+  .tpic { flex: none; width: 76px; height: 62px; border-radius: 2px; opacity: .6; transition: opacity .6s cubic-bezier(.44,0,.56,1), transform .3s; }
   .thumb[data-i="1"] .tpic:not([style]) { filter: hue-rotate(-25deg) brightness(.9); }
   .thumb:hover .tpic, .thumb[aria-pressed="true"] .tpic { opacity: 1; }
   .tmeta { display: flex; flex-direction: column; justify-content: space-between; height: 62px; font-size: 14px; line-height: 1.2; }

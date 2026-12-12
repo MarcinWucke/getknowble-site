@@ -1,0 +1,1 @@
+*,:before,:after{box-sizing:border-box}html,body{margin:0}html{background:#17120f}html.pt-out body{opacity:0;transition:opacity .4s cubic-bezier(.44,0,.56,1)}html.pt-in body{animation:.9s cubic-bezier(.44,0,.56,1) backwards pt-up}@keyframes pt-up{0%{transform:translateY(100vh)}to{transform:translateY(0)}}
