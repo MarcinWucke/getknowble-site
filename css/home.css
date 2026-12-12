@@ -1,0 +1,590 @@
+/* Wygenerowane z prototypes/style-text-h.html przez scripts/port_prototype.py */
+@font-face { font-family: Gambarino; src: url('../fonts/Gambarino-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+  /* Opcja 2: włoska kawiarnia (układ, fonty i ruch jak po analizie Casa Momo; charakter dają grafiki) */
+  html[data-opt="italia"] {
+    --bg: #17120F;        /* Nero caffè: tło od hero do dużego zdjęcia; od What we make Travertino */
+    --fg: #EDE4D6;        /* Travertino: cały tekst i przyciski */
+    --ink: #17120F;       /* tekst na jasnych przyciskach */
+    --band: #34402E;      /* Library green: cieplejsza zieleń, tło sekcji */
+    --muted: #9C958B;     /* Grigio pietra */
+    --display: Gambarino, Georgia, serif;
+    --head: "STIX Two Text", Georgia, serif;   /* Marcin 2026-12-12: duży tekst szeryfowy jak w Harvest Hall */
+    --body: "Hanken Grotesk", system-ui, sans-serif;   /* Marcin 2026-12-12: Hanken Grotesk (spokojny, nie z masowych krojów); Gambarino tylko w znaku i ramie */
+    --text: var(--body);  /* jeden krój tekstu na całej stronie (Marcin 2026-12-11) */
+    /* skala tekstu jak w Casa Momo (przy 1424 px): 132 / 110 / 70 / 28 / 21 / 17 px */
+    --t-xl: clamp(52px, 9.3vw, 150px);   /* nagłówki sekcji */
+    --t-l: clamp(38px, 7.3vw, 118px);    /* zdania-manifesty: pod hero, We/You handle, napis na zdjęciu */
+    --t-m: clamp(32px, 4.9vw, 80px);     /* duże pozycje listy (produkty) */
+    --t-body: clamp(19px, 1.97vw, 28px); /* akapity i wiersze */
+    --ph-a: rgba(236, 214, 170, .8); --ph-b: rgba(52, 64, 46, .95); --ph-c: #3a2c22; --ph-d: #120d0a;
+    --grain: 0;
+  }
+  /* Opcja 1: retro kawiarnia lat 60. (Young Serif + Jost, papier gazetowy, ziarno filmowe, karta menu) */
+  html[data-opt="retro"] {
+    --bg: #241812;        /* Espresso */
+    --fg: #EEE3CC;        /* Newsprint */
+    --ink: #241812;
+    --band: #C38F2C;      /* Mustard: tło sekcji (tekst na nim w kolorze espresso) */
+    --band-fg: #241812;
+    --band2: #4B4F34;     /* Olive */
+    --muted: #A39A8C;     /* Smoke */
+    --display: "Young Serif", Georgia, serif;
+    --body: Jost, system-ui, sans-serif;
+    --ph-a: rgba(255, 196, 120, .85); --ph-b: rgba(110, 60, 30, .9); --ph-c: #5a3a24; --ph-d: #1c120c;
+    --grain: .22;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg); font-family: var(--body); }
+  html { overflow-y: scroll; } /* pasek przewijania od początku, jak w Casa Momo: brak skoku po animacji */
+  :root { --m: clamp(20px, 3.37vw, 48px); }
+
+  /* Ziarno filmowe (tylko opcja 1): statyczne, bez migania */
+  .grain {
+    position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: var(--grain); mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+  .image { position: absolute; inset: 0; overflow: hidden; }
+  .pic, .ph-img, .tpic {
+    background:
+      radial-gradient(ellipse 40% 55% at 68% 38%, var(--ph-a), transparent 70%),
+      radial-gradient(ellipse 60% 70% at 30% 80%, var(--ph-b), transparent 70%),
+      linear-gradient(160deg, var(--ph-c), var(--ph-d) 70%);
+  }
+  .pic { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; display: grid; place-items: center; background: inherit; background-size: cover; background-position: center; opacity: 0; transition: opacity .9s cubic-bezier(.4,0,.2,1); }
+  .slide.on { opacity: 1; }
+  /* lekki ruch zdjęcia przy przewijaniu (jak ParallaxImage w Casa Momo: 15% wysokości na jeden ekran):
+     zdjęcie jest o 15% wyższe u góry, żeby przy zjeżdżaniu w dół nie odsłonić krawędzi */
+  .slide { top: -15%; will-change: transform; }
+  .slide.img { background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .slide[data-i="1"]:not(.img) { filter: hue-rotate(-25deg) brightness(.9); }
+  .pic::after { z-index: 1; }
+  .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.25), transparent 30%, transparent 60%, rgba(0,0,0,.45)); }
+  .ph {
+    position: relative; z-index: 1; max-width: 380px; border: 1px dashed color-mix(in srgb, var(--fg) 60%, transparent); border-radius: 2px;
+    padding: 12px 16px; font-size: 14px; line-height: 1.4; color: color-mix(in srgb, var(--fg) 88%, transparent); text-align: center;
+  }
+  .word {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    font-family: var(--display); font-size: 12.5vw; line-height: var(--cap, .72); letter-spacing: 0;
+  }
+  html[data-opt="retro"] .word { font-size: 11.2vw; letter-spacing: -.01em; }
+  .grp { position: absolute; display: inline-flex; white-space: nowrap; }
+  .ltr { display: inline-block; }
+  .know { left: var(--m); top: calc(var(--m) - .065em); }
+  .ble { right: var(--m); bottom: calc(var(--m) - .035em); }
+  .ltr.a { position: absolute; right: 100%; top: 0; }
+
+  .ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 7px 10px; border-radius: 2px;
+    background: var(--fg); color: var(--ink); font-size: 17px; line-height: 1.2; text-decoration: none; pointer-events: auto;
+  }
+  .btn svg { width: 10px; height: 10px; flex: none; }
+  /* Przyciski jak w Casa Momo (kod: Link Roll + Button): po najechaniu każda litera wyjeżdża w górę, a jej kopia
+     wjeżdża od dołu; 0,7 s, krzywa (.52, 0, 0, 1), kolejne litery co 0,01 s */
+  .roll { display: inline-block; position: relative; overflow: hidden; white-space: nowrap; vertical-align: top; }
+  .roll .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .roll .ch { display: inline-block; position: relative; white-space: pre; }
+  .roll .ch > i { font-style: normal; }
+  .roll .ch .h { visibility: hidden; }
+  .roll .ch .c1, .roll .ch .c2 { position: absolute; left: 0; top: 0; white-space: pre; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(var(--i) * 10ms); }
+  .roll .ch .c2 { transform: translateY(100%); }
+  a:hover .roll .c1, a:focus-visible .roll .c1 { transform: translateY(-100%); }
+  a:hover .roll .c2, a:focus-visible .roll .c2 { transform: none; }
+  /* strzałka w pudełku 12 x 12: stara wylatuje w prawo i w górę, nowa wjeżdża z lewego dołu (te same 0,7 s) */
+  .btn .arw { position: relative; width: 12px; height: 12px; overflow: clip; flex: none; }
+  .btn .arw svg { position: absolute; left: 1px; top: 1px; transition: transform .7s cubic-bezier(.52, 0, 0, 1); }
+  .btn .arw .a2 { transform: translate(-11px, 11px); }
+  .btn:hover .arw .a1, .btn:focus-visible .arw .a1 { transform: translate(11px, -11px); }
+  .btn:hover .arw .a2, .btn:focus-visible .arw .a2 { transform: none; }
+  /* róg przycisku: 2 px -> 4 px w kształcie superelipsy 1,8 (bez obsługi corner-shape: 4 px x 0,634) */
+  .btn:hover { border-radius: 4px; corner-shape: superellipse(1.8); }
+  @supports not (corner-shape: superellipse(1.8)) { .btn:hover { border-radius: 2.54px; } }
+  @media (prefers-reduced-motion: reduce) { .roll .ch .c1, .roll .ch .c2, .btn .arw svg { transition-duration: 0s; transition-delay: 0s; } }
+  /* Kursor jak Morph Cursor w Casa Momo (kod): kropka 12 px w kolorze tekstu, mieszanie „difference”;
+     nad linkiem i przyciskiem koło 46 px o 22% kryciu; tylko mysz i od 810 px szerokości */
+  .cur { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; mix-blend-mode: difference; }
+  .cur-dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: #EDE4D6; opacity: 0;
+    transition: opacity .35s cubic-bezier(.52, 0, 0, 1) .06s, background-color .35s cubic-bezier(.52, 0, 0, 1) .06s; }
+  .cur.is-dot .cur-dot { opacity: 1; }
+  .cur.is-link .cur-dot { opacity: 1; background: rgba(237, 228, 214, .22); }
+  @media (max-width: 809.98px) { .cur { display: none !important; } }
+  @media (pointer: fine) and (min-width: 810px) { html.has-cur, html.has-cur * { cursor: none !important; } }
+  /* Górny pasek: przyklejony poza obszarem wygładzanego przewijania (jak Casa Momo) */
+  .bar { position: fixed; z-index: 10; left: 0; right: 0; top: 0; pointer-events: none; }
+  .bar .mark { position: absolute; left: var(--m); top: calc(var(--m) - 10px); height: 34px; display: flex; align-items: center;
+    font-family: var(--display); font-size: 30px; line-height: 1; color: var(--fg); text-decoration: none; opacity: 0; visibility: hidden; pointer-events: auto; }
+  .nav { position: absolute; top: calc(var(--m) - 10px); right: var(--m); display: flex; gap: 4px; }
+  .links, .switch {
+    display: flex; align-items: center; height: 34px; padding: 0 4px; border-radius: 2px;
+    background: color-mix(in srgb, var(--fg) 8%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .links a, .switch button {
+    display: inline-flex; font: inherit; font-size: 17px; line-height: 1.2; color: var(--fg); text-decoration: none; padding: 7px 8px;
+    background: none; border: 0; cursor: pointer; pointer-events: auto;
+  }
+  .bar .mark, .links a { transition: color .4s ease; }
+  .links { transition: background-color .4s ease; }
+  .bar.on-light .mark, .bar.on-light .links a { color: var(--ink); }
+  .bar.on-light .links { background: #FFFFFF; box-shadow: inset 0 0 0 1px #111111; }  /* Marcin 2026-12-12: pełny, nie przezroczysty */
+  .bar.on-light .links a { color: #111111; }
+  .bar .btn { transition: background-color .4s ease, color .4s ease, border-radius .7s cubic-bezier(.52, 0, 0, 1); }
+  .bar.on-light .btn { background: #111111; color: #FFFFFF; }
+  .copy { position: absolute; left: var(--m); bottom: calc(var(--m) - 4px); }
+  .copy p { font-size: clamp(20px, 1.98vw, 30px); line-height: 1.2; letter-spacing: -.2px; margin-bottom: 24px; }
+  .copy .ln { display: block; white-space: nowrap; }
+  /* maska każdego słowa podpisu (jak Hero Tagline w Casa Momo): wjeżdża z dołu, poza maską niewidoczne */
+  .copy .wm { display: inline-flex; overflow: hidden; padding: 0 .06em 4px; margin: 0 -.06em -4px; vertical-align: top; }
+  .copy .wi { display: inline-block; transform-origin: 50% 100%; }
+  /* hero image picker: three tiles with a rule above, thumbnail, number and caption */
+  .thumbs { display: flex; gap: 12px; }
+  .thumb { all: unset; box-sizing: border-box; cursor: pointer; pointer-events: auto; width: 212px; padding-top: 14px; display: flex; gap: 12px; align-items: flex-start; color: var(--fg); position: relative; }
+  .thumb::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--fg) 28%, transparent); transition: background .3s; }
+  .thumb[aria-pressed="true"]::before { height: 2px; top: -.5px; background: var(--fg); }
+  .tpic { flex: none; width: 76px; height: 62px; border-radius: 2px; opacity: .6; transition: opacity .3s, transform .3s; }
+  .thumb[data-i="1"] .tpic:not([style]) { filter: hue-rotate(-25deg) brightness(.9); }
+  .thumb:hover .tpic, .thumb[aria-pressed="true"] .tpic { opacity: 1; }
+  .tmeta { display: flex; flex-direction: column; justify-content: space-between; height: 62px; font-size: 14px; line-height: 1.2; }
+  .tnum { color: color-mix(in srgb, var(--fg) 70%, transparent); font-variant-numeric: tabular-nums; }
+  .tcap { color: color-mix(in srgb, var(--fg) 70%, transparent); transition: color .3s; }
+  .thumb[aria-pressed="true"] .tcap, .thumb:hover .tcap { color: var(--fg); }
+  .thumb:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+  /* typografia (decyzja Marcina 2026-12-10, ostateczna): jeden krój (Switzer) w całym tekście;
+     Gambarino tylko w znaku KNOWBLE (hero, pasek, stopka) i w haśle na zdjęciu z ramą przed stopką */
+  html .close h2 { font-family: var(--display); letter-spacing: -.01em; line-height: 1; }
+  /* ---------- SEKCJA: zdanie ---------- */
+  /* jak #bigtext w Casa Momo (kod): u góry max(256px, 16vw), u dołu max(64px, 4vw), bez odstępu między akapitami;
+     dwa osobne akapity: pierwsza linia od lewej, reszta dosunięta do prawej; interlinia 0,95, odstęp liter -0,024em */
+  /* rozmiar jak u nich: 125 px przy 1600 px szerokości (7,8125vw), bez górnego limitu; boki max(48px, 3vw);
+     prawy akapit łamie się sam przy prawej krawędzi (u nich fitWidth + text-align: right) */
+  .statement { padding: max(256px, 16vw) max(48px, 3vw) max(64px, 4vw); }
+  .statement p {
+    font-family: var(--body); font-size: 7.8125vw; line-height: .95; letter-spacing: -.024em;
+  }
+  .statement .ln { display: inline; white-space: normal; }
+  .statement .st1 .ln { white-space: nowrap; }
+  .statement .st2 { text-align: right; }
+  html[data-opt="retro"] .statement { text-align: center; }
+  html[data-opt="retro"] .statement p { margin: 0 auto; max-width: 19ch; }
+  .statement small { display: block; margin-top: 40px; text-align: right; font-family: var(--body); font-size: var(--t-body); line-height: 1.25; color: var(--muted); }
+  /* telefon jak w Casa Momo (poniżej 810 px): 44 px, interlinia 1, -1,1 px, 96 px góra i dół; linie łamią się same */
+  @media (max-width: 809.98px) {
+    .statement { padding-top: 96px; padding-bottom: 96px; }
+    .statement p { font-size: 44px; line-height: 1; letter-spacing: -1.1px; }
+    .statement .ln { display: inline; white-space: normal; }
+  }
+
+  .ph-img { aspect-ratio: 4 / 5; border-radius: 2px; display: grid; place-items: center; padding: 20px; }
+
+
+  /* ---------- What we make: jak „Apartments” w Casa Momo (kod z Details casamomo-a47781) ---------- */
+  /* nagłówek: licznik po lewej, duże słowo po prawej; góra max(256px,16vw), boki max(48px,3vw) */
+  .mk { color: #17120F; }
+  html[data-opt="retro"] .mk { display: none; }
+  .mk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    padding: max(256px, 16vw) max(48px, 3vw) 0; }
+  .mk-count { display: flex; align-items: center; gap: 2px; margin: 0; font-size: 13px; line-height: 1; }
+  .mk-num { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 2px; background: rgba(23, 18, 15, .07); }
+  .mk-pill { display: inline-flex; align-items: center; padding: 7px 12px 8px; border-radius: 64px; background: rgba(23, 18, 15, .07); font-size: 13px; line-height: 15px; white-space: nowrap; }
+  .mk-chip { display: inline-flex; align-items: center; height: 30px; padding: 7px 8px 8px; border-radius: 2px; background: rgba(23, 18, 15, .07); font-size: 13px; line-height: 15px; white-space: nowrap; }
+  .mk-head h2 { margin: 0; font-family: var(--body); font-weight: 400; font-size: max(44px, 5.785vw); line-height: 1; letter-spacing: -.0125em; text-align: right; }
+  /* słowo wjeżdża 140 px z dołu i prostuje się z 8° w masce */
+  .mk-mask { display: block; overflow: hidden; padding-bottom: .08em; }
+  .mk-word { display: inline-block; transform-origin: 0 100%; }
+  /* siatka: 2 równe kolumny, odstęp kolumn max(12px,.75vw), wierszy max(128px,8vw); boki max(48px,3vw) */
+  .mk-wrap { padding: max(32px, 2vw) max(48px, 3vw) max(256px, 16vw); }
+  .mk-grid { display: grid; grid-template-columns: repeat(2, minmax(50px, 1fr)); row-gap: max(128px, 8vw); column-gap: max(12px, .75vw); align-items: start; }
+  .mk-cell { display: contents; }
+  .mk-card { display: flex; flex-direction: column; gap: max(12px, .75vw); color: inherit; text-decoration: none; }
+  /* Szklane tło grafik: wartości z MVP Logistics (.clients__item): wypełnienie 5%, ramka 12%,
+     blur(50rem); rogi proste (Marcin); kolor naszego tekstu na kremowym tle (Nero #17120F) zamiast bieli */
+  .mk-pic { position: relative; overflow: clip; aspect-ratio: 1;
+    background: none; border: 1px solid transparent; transition: background-color .6s, border-color .6s; cursor: pointer;
+    
+    border-radius: 0; }
+  @media (max-width: 1024px) { }
+  .mk-wide .mk-pic { aspect-ratio: 1.49901; }
+  /* Kliknięcie przełącza obraz na sztaludze <-> przedmiot na szklanym tle (wartości szkła z MVP Logistics) */
+  .mk-art, .mk-obj { position: absolute; inset: 0; transition: opacity .6s cubic-bezier(.52, 0, 0, 1); }
+  .mk-obj { opacity: 0; }
+  .mk-card.is-alt .mk-art { opacity: 0; }
+  .mk-card.is-alt .mk-obj { opacity: 1; }
+  .mk-card.is-alt .mk-pic { background-color: rgba(23, 18, 15, .05); border-color: rgba(23, 18, 15, .12);
+    -webkit-backdrop-filter: blur(clamp(24px, 2.6vw, 50px)); backdrop-filter: blur(clamp(24px, 2.6vw, 50px)); }
+  .mk-pic:focus-visible { outline: 2px solid #17120F; outline-offset: 4px; }
+  /* obraz 116% wysokości ramki, zaczyna od -8%; przy przewijaniu przesuwa się z +8% do -8% */
+  .mk-inner { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; aspect-ratio: auto; border-radius: 0; will-change: transform; }
+  .mk-cap { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .mk-cap h3 { margin: 0; font-family: var(--body); font-weight: 400; font-size: max(22px, 1.375vw); line-height: 1.2; }
+  .mk-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; }
+  @media (max-width: 809.98px) {
+    .mk-head { padding: max(96px, 6vw) 12px 0; flex-direction: column-reverse; align-items: flex-end; }
+    .mk-wrap { padding: 12px 12px 96px; }
+    .mk-grid { display: flex; flex-direction: column; gap: 48px; }
+    .mk-cell { display: block; width: 100%; }
+  }
+  /* etykieta kursora jak „Apartment Details ↗” w Casa Momo: ciemny prostokąt (róg 2 px), litery i strzałka się przewijają */
+  .cur-lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: #EDE4D6; font-size: 17px; line-height: 1.2;
+    white-space: nowrap; visibility: hidden; transform: translate(-50%, -50%); }
+  .cur.is-label { mix-blend-mode: normal; }
+  .cur.is-label .cur-dot { opacity: 1; border-radius: 2px; background: #17120F; }
+  .cur.is-label .cur-lab { visibility: visible; }
+  .cur-lab .ch { display: inline-block; position: relative; white-space: pre; overflow: hidden; vertical-align: top; }
+  .cur-lab .ch .h { visibility: hidden; font-style: normal; }
+  .cur-lab .ch .c1, .cur-lab .ch .c2 { position: absolute; left: 0; top: 0; font-style: normal; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(var(--i) * 10ms); }
+  .cur-lab .ch .c2 { transform: translateY(100%); }
+  .cur-lab .arw { position: relative; width: 12px; height: 12px; overflow: clip; flex: none; }
+  .cur-lab .arw svg { position: absolute; left: 1px; top: 1px; transition: transform .7s cubic-bezier(.52, 0, 0, 1); }
+  .cur-lab .arw .a2 { transform: translate(-11px, 11px); }
+  .cur.is-label.go .cur-lab .c1 { transform: translateY(-100%); }
+  .cur.is-label.go .cur-lab .c2 { transform: none; }
+  .cur.is-label.go .cur-lab .a1 { transform: translate(11px, -11px); }
+  .cur.is-label.go .cur-lab .a2 { transform: none; }
+  .cur-lab.snap * { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { .cur-lab .ch .c1, .cur-lab .ch .c2, .cur-lab .arw svg { transition: none; } }
+
+  /* ---------- SEKCJA: karta menu (opcja 1) ---------- */
+  .make-retro { background: var(--band); color: var(--band-fg); padding: 14vh var(--m) 16vh; }
+  .menu { max-width: 820px; margin: 0 auto; border: 2px solid var(--band-fg); padding: 56px clamp(20px, 5vw, 64px) 48px; }
+  .menu h2 { font-family: var(--body); font-weight: 400; text-align: center; font-size: clamp(40px, 5vw, 72px); line-height: 1; }
+  .menu .sub { text-align: center; font-size: 17px; margin: 14px 0 40px; }
+  .menu ul { list-style: none; }
+  .menu li { display: flex; align-items: baseline; gap: 12px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--band-fg) 30%, transparent); }
+  .menu li b { font-family: var(--body); font-weight: 400; font-size: clamp(24px, 2.4vw, 34px); }
+  .menu li i { flex: 1; border-bottom: 2px dotted var(--band-fg); transform: translateY(-6px); }
+  .menu li span { font-size: 17px; }
+
+  html[data-opt="italia"] .make-retro, html[data-opt="retro"] .make-italia { display: none; }
+
+  @media (max-width: 700px) {
+    .copy .ln { white-space: normal; }
+    .thumbs { gap: 8px; }
+    .thumb { width: auto; flex: 1; padding-top: 10px; }
+    .tpic { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+    .thumb { flex-direction: column; gap: 6px; }
+    .tmeta { height: auto; }
+    .tcap { display: none; }
+    .slide.img { background-position: var(--mpos, 50%) center; } /* phone crop: keep the reader's head and the e-reader in view */
+    .links { display: none; }
+  }
+
+
+  /* ---------- Jedno przejście koloru (jak Casa Momo): Nero do dużego zdjęcia, pod nim Travertino aż do zamknięcia ---------- */
+  .paper { --paper: #EDE4D6;  /* Travertino, w kolorze napisów (Marcin 2026-12-12) */ background: var(--paper); --fg: #17120F; --ink: #EDE4D6; color: var(--fg); }
+  .paper .how { --fg: #EDE4D6; --ink: #17120F; background: transparent; }
+  .paper .ph { color: #EDE4D6; border-color: rgba(237, 228, 214, .6); }
+
+  /* ---------- SEKCJA 3: duża grafika otwierająca się przy przewijaniu ---------- */
+  /* Sekcja 3: zdjęcie rośnie od połowy do pełnego ekranu, rogi prostują się, obraz w środku jedzie wolniej */
+  .reveal { height: 100vh; height: 100svh; position: relative; display: grid; align-items: center; justify-items: start; padding: 0 var(--m); }
+  /* jak #bigimage2 w Casa Momo (kod): ramka 100% x 100vh przycięta gładką ścieżką (clip-path z ich ScrollRadius) */
+  .reveal .frame { position: absolute; inset: 0; overflow: clip; transform-origin: 50% 50%; display: grid; place-items: center; }
+  /* ParallaxImage: warstwa przesuwa się o -15%…+15%, obraz ma 130% wysokości i zaczyna od -15% */
+  .reveal .inner { position: absolute; inset: 0; will-change: transform; }
+  .reveal .frame .ph-img { position: absolute; left: 0; right: 0; top: -15%; height: 130%; aspect-ratio: auto; border-radius: 0; }
+  /* telefon (Casa Momo): ramka 100vw o proporcji 1,3, skala 0,9 -> 1 */
+  @media (max-width: 809.98px) {
+    .reveal { height: auto; aspect-ratio: 1.3; }
+  }
+  /* Zdanie pod hero: każde słowo osobno, od 15% krycia (Casa Momo: ten sam kolor, zmienia się tylko krycie) */
+  .statement .w { display: inline-block; opacity: .15; }
+
+  /* ---------- SEKCJA 5: jak to działa (jasna) ---------- */
+  /* 6. How it works: przypięta historia krok po kroku */
+  .how { background: var(--fg); color: var(--ink); padding: 14vh var(--m) 16vh; }
+  .how h2 { font-family: var(--body); font-weight: 400; font-size: var(--t-xl); line-height: .94; letter-spacing: -.02em; margin-bottom: 8vh; }
+  .zcols { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; }
+  /* tekst jak „Hi, I'm Moritz” w Casa Momo: zwykłe akapity drugim krojem, blok dosunięty do dołu zdjęcia */
+  .zcols { align-items: end; }
+  .zrev .zstory { justify-self: end; }
+  .how.terms h2 { text-align: right; }
+  .zstory { max-width: 36ch; font-family: var(--body); font-size: clamp(20px, 1.95vw, 28px); line-height: 1.2; letter-spacing: -.01em; }
+  .zstory p + p { margin-top: 1.2em; }
+  .hpic { width: 100%; aspect-ratio: 3 / 4; max-height: 92vh; }
+  /* Wspólne: zdjęcie w ramce, wewnątrz wyższe i płynie przy przewijaniu */
+  .pframe { position: relative; overflow: hidden; border-radius: 2px; }
+  .pinner { position: absolute; left: 0; right: 0; top: -9%; height: 118%; aspect-ratio: auto; border-radius: 0; }
+  /* We handle / You handle: tym samym rozmiarem i krojem co zdanie pod hero; We do lewej, You do prawej */
+
+  /* 7. The terms: karta jak menu kawiarni */
+
+
+
+  /* ---------- Spokojny tekst: What we make, How it works, Terms jako rozdziały (podgląd style-text) ---------- */
+  .chap { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; color: #17120F;
+    padding: max(160px, 12vw) var(--m) max(120px, 9vw); }
+  .chap + .chap { border-top: 1px solid rgba(23, 18, 15, .14); }
+  html[data-opt="retro"] .chap, html[data-opt="retro"] .ix-float { display: none; }
+  /* etykieta rozdziału stoi przy lewej krawędzi, dopóki czytasz rozdział */
+  .ch-side { grid-column: 1 / 4; align-self: start; margin: 0; display: flex; gap: 12px; font-size: 13px; line-height: 1.2; }
+  .ch-num { font-variant-numeric: tabular-nums; opacity: .7; }
+  .ch-main { grid-column: 4 / 13; }
+  .ch-h { margin: 0 0 max(72px, 5vw); font-family: var(--body); font-weight: 400; font-size: max(44px, 5.785vw); line-height: 1; letter-spacing: -.0125em; }
+  .ch-mask { display: block; overflow: hidden; padding-bottom: .08em; }
+  .ch-word { display: inline-block; transform-origin: 0 100%; }
+  .ix-n { font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; opacity: .7; }
+  /* spis produktów: duże nazwy w rzędach, obrazek pojawia się przy kursorze */
+  .ix { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(23, 18, 15, .14); }
+  .ix li { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 24px; padding: 20px 0 22px; border-bottom: 1px solid rgba(23, 18, 15, .14); }
+  .ix-name { font-size: clamp(32px, 3.6vw, 56px); line-height: 1.05; letter-spacing: -.015em; transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
+  .ix li:hover .ix-name { transform: translateX(12px); }
+  .ix-tags { display: flex; gap: 2px; }
+  .ix-float { position: fixed; left: 0; top: 0; z-index: 50; width: clamp(220px, 20vw, 320px); aspect-ratio: 1; pointer-events: none;
+    background: center / contain no-repeat; opacity: 0; transition: opacity .35s; }
+  .ix-float.on { opacity: 1; }
+  /* kroki i warunki: numer, krótki tytuł, spokojny akapit */
+  .steps, .facts { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px; padding: 28px 0 32px; border-top: 1px solid rgba(23, 18, 15, .14); }
+  .steps h3 { margin: 0; font-weight: 400; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.15; letter-spacing: -.01em; }
+  .steps p, .facts p:not(.fact) { margin: 0; max-width: 52ch; font-size: 18px; line-height: 1.5; }
+  .facts li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 32px 0 36px; border-top: 1px solid rgba(23, 18, 15, .14); }
+  .facts .fact { margin: 0; font-size: clamp(32px, 3.6vw, 56px); line-height: 1.05; letter-spacing: -.015em; }
+  .ch-pic { width: 100%; aspect-ratio: 3 / 2; margin-bottom: max(72px, 5vw); }
+  .ch-pic-tall { width: 58%; aspect-ratio: 4 / 5; margin: max(72px, 5vw) 0 0 auto; }
+  @media (max-width: 809.98px) {
+    .chap { display: block; padding: 96px var(--m) 72px; }
+    .ch-side { position: static; margin-bottom: 24px; }
+    .ix li { grid-template-columns: 40px 1fr; }
+    .ix-tags { grid-column: 2; }
+    .steps li { grid-template-columns: 40px 1fr; }
+    .steps li p { grid-column: 2; }
+    .facts li { grid-template-columns: 1fr; gap: 12px; }
+    .ch-pic-tall { width: 100%; }
+    .ix-float { display: none; }
+  }
+
+  /* ---------- Tło How it works: rozmazane zdjęcie ulicy, stoi w oknie, a sekcje przewijają się po nim ---------- */
+  .bgzone { position: relative; }
+  .bg-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100svh; z-index: 0; pointer-events: none;
+    background: #C9C3B6 url('../images/bg-blur.jpg') center / cover no-repeat; }
+  .bgzone > section { position: relative; z-index: 1; }
+  html[data-opt="retro"] .bg-layer { display: none; }
+
+  /* ---------- What we make i How it works: sam tekst, wartości z CSS Aventura (rem przy 1440 px przeliczone na vw) ---------- */
+  .tx { padding: 12rem 2rem 4rem; color: #17120F; }
+  .tx + .tx { padding-top: 6rem; }
+  /* .small-title: 40.5rem szerokości, na środku; krój Instrument Serif, .h4 4.3125rem, interlinia 90%, odstęp -.1725rem */
+  .tx-title { width: 45vw; margin: 0 auto; text-align: center; font-family: var(--body); font-weight: 400;
+    font-size: max(44px, 4.79vw); line-height: .9; letter-spacing: -.04em; }
+  /* .details: flex, odstęp 12.375rem, margin-top 4rem; .before-after i .details-text po 30.625rem */
+  .tx-details { display: flex; justify-content: center; align-items: flex-start; gap: 13.75vw; margin-top: 4rem; }
+  .tx-gap { display: none; }  /* Marcin 2026-12-11: tekst wyśrodkowany na stronie, bez pustego miejsca z lewej */
+  .tx-text { width: min(40vw, 640px); text-align: center; font-family: var(--text); font-size: max(16px, 1.04vw); line-height: 1.4; }
+  .tx-text p { margin: 0 0 1em; }
+  .tx-text .av-line { display: block; }
+  @media (max-width: 1023px) {
+    .tx { padding: 7rem 1rem 3.5rem; }
+    .tx-title { width: 100%; }
+    .tx-details { flex-direction: column; gap: 0; margin-top: 3rem; }
+    .tx-gap { display: none; }
+    .tx-text { width: 100%; margin-top: 2rem; }
+  }
+
+  /* ---------- SEKCJA 9: zamknięcie i stopka (styl Delta: szklany panel na zdjęciu) ---------- */
+  /* Zamknięcie: zdjęcie z ramą. Scena ma proporcje zdjęcia i zawsze wypełnia ekran (jak cover),
+     więc napis można przypiąć do miejsc na zdjęciu w procentach. */
+  .close { position: relative; height: 100vh; overflow: hidden; color: var(--fg); container-type: size; }
+  /* Bez translate(-50%): pozycja w całych pikselach, a scena jest jedną warstwą,
+     więc napis i rama przesuwają się razem i nic nie drga przy przewijaniu. */
+  /* kadr niżej (Marcin): u góry ucina 12% nadmiaru zamiast połowy, więc rama mieści się w całości */
+  .close-stage { --sw: max(100cqw, 177.7cqh); --sh: max(100cqh, 56.28cqw); position: absolute;
+    width: var(--sw); height: var(--sh); left: round(calc((100cqw - var(--sw)) / 2), 1px); top: round(calc((100cqh - var(--sh)) * .12), 1px);
+    container-type: inline-size; will-change: transform; }
+  /* Lekkie kopie WebP (oryginały PNG w assets/images); na telefonie wersja 900 px */
+  .g4img { background: url('../images/opt/reveal-field.webp') center / cover; }  /* Marcin 2026-12-12: zdjęcie z polem i komputerem */
+  @media (max-width: 809px) { .g4img { background-image: url('../images/opt/reveal-field-m.webp'); } }
+  .close-img { position: absolute; inset: 0; background: url('../images/opt/close.webp') center / 100% 100% no-repeat; }
+  @media (max-width: 809px) { .close-img { background-image: url('../images/opt/close-m.webp'); } }
+  .close-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 40%, transparent, rgba(23,18,15,.35)); }
+  .close-copy { position: absolute; inset: 0; z-index: 1; }
+  .close h2 { font-family: var(--body); font-weight: 400; letter-spacing: -.02em; }
+  .close h2 span { display: block; }
+  /* Napis w pustej ramie, nad głową postaci */
+  .close h2 { position: absolute; left: 39%; width: 21.7%; top: 21%; text-align: center; font-size: 2.35cqw; line-height: 1.04; }
+  footer.foot { position: relative; z-index: 2; min-height: 100vh; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; pointer-events: none; }
+  .foot .glass { pointer-events: auto; display: grid; grid-template-columns: 1.2fr 1fr 1.2fr; gap: 32px; padding: 32px; min-height: 46vh;
+    border-radius: 8px; color: var(--fg); background: rgba(20,14,7,.4); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .foot .fbrand { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .foot .fmark { font-family: var(--display); font-size: 34px; line-height: 1; color: inherit; text-decoration: none; }
+  .foot .social { display: flex; gap: 8px; }
+  .foot .social a { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--ink); transition: transform .2s; }
+  .foot .social a:hover { transform: translateY(-2px); text-decoration: none; }
+  .foot .social svg { width: 15px; height: 15px; }
+  .foot .fcol { display: flex; flex-direction: column; gap: 6px; }
+  .foot .fcol a { color: inherit; text-decoration: none; font-family: var(--body); font-size: 21px; line-height: 1.2; }
+  .foot .fcontact { display: flex; flex-direction: column; gap: 28px; }
+  .foot .lbl { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--fg) 75%, transparent); margin-bottom: 4px; }
+  .foot .fcontact a { color: inherit; text-decoration: none; font-size: clamp(22px, 1.9vw, 28px); }
+  .foot a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .foot .legal { pointer-events: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 4px 10px 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--fg) 78%, transparent); }
+  .foot .legal a { color: inherit; text-decoration: none; }
+  .foot .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; }
+
+  @media (max-width: 700px) {
+    .foot .glass { grid-template-columns: 1fr; }
+    .zcols { grid-template-columns: 1fr; gap: 40px; }
+    .zrev .zstory { order: -1; justify-self: start; }
+   
+    .foot .glass { min-height: 0; gap: 28px; padding: 24px; }
+    .foot .legal { flex-direction: column; gap: 6px; text-align: center; }
+    footer.foot { padding: 12px; }
+  }
+
+  /* Panel sterowania podglądem (nie jest częścią strony) */
+  .ctrl { position: fixed; z-index: 30; left: 50%; top: 14px; transform: translateX(-50%); display: flex; gap: 6px; background: #000d; padding: 6px; border-radius: 999px; font: 500 13px system-ui, sans-serif; }
+  .ctrl button { font: inherit; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; background: #333; color: #fff; }
+  .ctrl button.on { background: #fff; color: #000; }
+
+  /* ---------- Typografia (Marcin 2026-12-11): dwa kroje i trzy rozmiary na całej stronie ----------
+     Instrument Serif: cały tekst. Gambarino: tylko znak KNOWBLE (hero, pasek, stopka) i napis w ramie obrazu.
+     Rozmiary: --fs-1 zdanie pod hero i tytuły sekcji, --fs-2 akapity i linki w stopce, --fs-3 drobny tekst
+     (pasek, przycisk, podpisy miniatur, etykiety, stopka prawna). Znak KNOWBLE i napis w ramie są częścią obrazu/logo. */
+  :root { --fs-1: max(40px, 6.25vw);  /* Marcin 2026-12-12: mniejszy niż 7,8125vw */ --fs-2: clamp(18px, 1.39vw, 23px); --fs-3: 15px; }
+  html[data-font="instrument"] { --fs-2: clamp(20px, 1.67vw, 28px); --fs-3: 16px; }
+  html:not([data-opt="retro"]) .statement p,
+  html:not([data-opt="retro"]) .tx-title { font-size: var(--fs-1); line-height: .95; letter-spacing: -.024em; }
+  html:not([data-opt="retro"]) .tx-title { width: auto; }
+  html:not([data-opt="retro"]) .copy p,
+  html:not([data-opt="retro"]) .tx-text,
+  html:not([data-opt="retro"]) .foot .fcol a,
+  html:not([data-opt="retro"]) .foot .fcontact a { font-family: var(--body); font-size: var(--fs-2); line-height: 1.3; letter-spacing: 0; }
+  html:not([data-opt="retro"]) .nav a, html:not([data-opt="retro"]) .btn,
+  html:not([data-opt="retro"]) .tmeta, html:not([data-opt="retro"]) .cur-lab,
+  html:not([data-opt="retro"]) .foot .lbl, html:not([data-opt="retro"]) .foot .legal { font-family: var(--body); font-size: var(--fs-3); }
+  /* Porównanie krojów tekstu (?font=general | satoshi | switzer | instrument) */
+  html[data-font="general"] { --body: "General Sans", system-ui, sans-serif; }
+  html[data-font="satoshi"] { --body: Satoshi, system-ui, sans-serif; }
+  html[data-font="supreme"] { --body: Supreme, system-ui, sans-serif; }
+  html[data-font="hanken"] { --body: "Hanken Grotesk", system-ui, sans-serif; }
+  html[data-font="dm"] { --body: "DM Sans", system-ui, sans-serif; }
+  html[data-font="switzer"] { --body: Switzer, system-ui, sans-serif; }
+  html[data-font="instrument"] { --body: "Instrument Serif", Georgia, serif; }
+  html:not([data-opt="retro"]) .statement p, html:not([data-opt="retro"]) .tx-title { letter-spacing: -.035em; }
+  html[data-font="instrument"]:not([data-opt="retro"]) .statement p, html[data-font="instrument"]:not([data-opt="retro"]) .tx-title { letter-spacing: -.024em; }
+  /* Równe odstępy (Marcin 2026-12-11): zdjęcie -> What we make, tekst -> How it works i tekst -> ciemne zamknięcie to ta sama przerwa --tx-gap */
+  :root { --tx-gap: 11rem; }
+  @media (max-width: 1023px) { :root { --tx-gap: 6rem; } }
+  .tx, .tx + .tx { padding-top: var(--tx-gap); padding-bottom: 0; }
+  #how { padding-bottom: var(--tx-gap); }
+  .tx-text p:last-child { margin-bottom: 0; }
+  /* Hero jak Delta Cafés (ich kod: Header.vue + Thumbs.vue, deltacafes.com/en):
+     - pod każdą miniaturą linia 1 px (krem 30%), nad nią pasek postępu: GSAP scaleX 0 -> 1, liniowo, przez czas zdjęcia;
+       miniatury przed aktywną mają pasek pełny, po niej pusty; koniec paska = następne zdjęcie
+     - przejście: stare zdjęcie autoAlpha 1 -> 0, w górę o 40 px, 1 s; nowe z autoAlpha 0, skala 1,1, 40 px niżej
+       -> autoAlpha 1, skala 1,05, 0,75 s z opóźnieniem 0,25 s; krzywa power2.inOut
+     - najechanie na miniaturę: obrazek skala 1,1, podpis 4 px w prawo, 0,5 s cubic-bezier(.215,.61,.355,1) */
+  .slide { transition: none; opacity: 0; visibility: hidden; }
+  .slide.on { opacity: 1; visibility: inherit; }
+  .thumb[aria-pressed="true"]::before { height: 1px; top: 0; background: color-mix(in srgb, var(--fg) 30%, transparent); }
+  .thumb::before { background: color-mix(in srgb, var(--fg) 30%, transparent); }
+  .tprog { position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: var(--fg); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+  .tpic { position: relative; overflow: hidden; border-radius: 4px; }
+  .tpic::before { content: ""; position: absolute; inset: 0; background: inherit; transition: transform .5s cubic-bezier(.215, .61, .355, 1); }
+  .tmeta { transition: transform .5s cubic-bezier(.215, .61, .355, 1); }
+  /* bez tego przeglądarka po skończonym powrocie zdejmuje warstwę i przerysowuje obrazek i tekst ostrzej: widać przeskok na końcu */
+  .tpic::before, .tmeta { will-change: transform; backface-visibility: hidden; }
+  @media (hover: hover) { .thumb:hover .tpic::before { transform: scale(1.1); } .thumb:hover .tmeta { transform: translateX(4px); } }
+  /* Warunki w skrócie i kontakt pod How it works (Marcin 2026-12-12): 4 punkty w rzędzie, pod nimi e-mail i Instagram */
+  .tx-points { list-style: none; margin: var(--tx-gap) auto 0; padding: 0; max-width: 1100px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+  .tx-points li { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid rgba(23, 18, 15, .2); }
+  .tx-points b { font-weight: 400; font-size: var(--fs-2); line-height: 1.2; }
+  .tx-points span { font-size: var(--fs-3); line-height: 1.4; color: rgba(23, 18, 15, .75); }
+  .tx-contact { margin-top: calc(var(--tx-gap) * .6); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .tx-contact-l { font-size: var(--fs-3); color: rgba(23, 18, 15, .75); }
+  /* przyciski kontaktu jak „Work with us” w pasku (ten sam kształt i ruch liter), ciemne na kremowym tle */
+  .tx-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .btn.btn-dark { background: #17120F; color: #EDE4D6; }
+  @media (max-width: 1023px) { .tx-points { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; } }
+  @media (max-width: 560px) { .tx-points { grid-template-columns: 1fr; } }
+  /* ---------- What we make wg Harvest Hall (Marcin 2026-12-12), dopasowane do strony ---------- */
+  .mkl { display: grid; grid-template-columns: 38% 62%; padding-left: 4vw; padding-right: 4vw; }
+  .mkl-intro { align-self: start; grid-column: 1; grid-row: 1; padding-right: 3vw; }
+  .mkl-list { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
+  .mkl .tx-title { width: auto; margin: 0; text-align: left; }
+  /* jeden zwarty akapit, szersza kolumna: cały tekst mieści się na ekranie razem z tytułem */
+  .mkl .tx-text { width: auto; max-width: 34rem; margin-top: 2rem; text-align: left; line-height: 1.35; color: rgba(23, 18, 15, .78); }
+  .mkl-list { list-style: none; margin: 0; padding: calc(50vh - 110px - 6rem) 0 0 3vw; display: flex; flex-direction: column; gap: 7rem; }
+  /* wiersz: numer, nazwa, grafika w równym polu po prawej (wszystkie produkty tej samej optycznej wielkości) */
+  .mkl-row { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; column-gap: 1.6rem; color: #17120F; }
+  .mkl-n { font-size: var(--fs-3); align-self: start; padding-top: 1.2em; color: rgba(23, 18, 15, .7); }
+  .mkl-name { max-width: 5em; font-family: var(--body); font-size: var(--fs-1); line-height: .95; letter-spacing: -.035em; }
+  .mkl-pic { width: 19vw; height: 13vw; margin-left: 1.5rem; }
+  .mkl-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  @media (max-width: 809px) {
+    .mkl { grid-template-columns: 1fr; padding-left: 1rem; padding-right: 1rem; }
+    .mkl-list { grid-column: 1; }
+    .mkl-list { grid-row: auto; padding: 4rem 0 0; gap: 3.5rem; }
+    .mkl-row { grid-template-columns: auto 1fr; row-gap: 1rem; }
+    .mkl-name { max-width: none; }
+    .mkl-pic { grid-column: 2; width: 60vw; height: 40vw; margin-left: 0; }
+  }
+  /* Warunki i kontakt tuż nad zdjęciem z ramą (Marcin 2026-12-12) */
+  .tx-contact { margin-top: 3rem; }
+  #how { padding-bottom: 5rem; }
+  /* ---------- How it works w dwóch wersjach (Marcin 2026-12-12) ---------- */
+  .mkl-intro { position: relative; }
+  html:not([data-how="2"]) .how2-only { display: none; }
+  html[data-how="2"] #how { display: none; }
+  .mkl-b { position: absolute; left: 0; top: 0; right: 3vw; }
+  .mkl-pt .mkl-name { max-width: none; }
+  .mkl-pt { grid-template-columns: auto auto; }
+  .mkl-sub { grid-column: 2; max-width: 24rem; margin-top: 1rem; font-size: var(--fs-3); line-height: 1.4; color: rgba(23, 18, 15, .75); }
+  .mkl-row:not(.mkl-pt) + .mkl-pt { margin-top: 10rem; }
+  /* wersja 1: lustro Our work, punkty po lewej, tekst po prawej */
+  .mkl-rev { grid-template-columns: 58% 42%; }
+  .mkl-rev .mkl-intro { grid-column: 2; padding-right: 0; padding-left: 3vw; }
+  .mkl-rev .mkl-list { grid-column: 1; padding-left: 0; }
+  #how.mkl { padding-bottom: 0; }
+  .tx-contact-sec { padding-top: 0; padding-bottom: 5rem; margin-top: calc(65px - 50vh); }  /* 176 px pod ostatnim punktem, jak inne odstępy */
+  .tx-contact-sec .tx-contact { margin-top: 0; }
+  @media (max-width: 809px) {
+    .tx-contact-sec { margin-top: 0; padding-top: 4rem; }
+    html[data-how="2"] #how { display: grid; }
+    html[data-how="2"] .how2-only { display: none; }
+    .mkl-b { position: static; }
+    .mkl-rev .mkl-intro { grid-column: 1; padding-left: 0; }
+    .mkl-row:not(.mkl-pt) + .mkl-pt { margin-top: 0; }
+    .mkl-pt .mkl-name { font-size: var(--fs-1); }
+  }
+  /* Marcin 2026-12-12: biel i czarny tekst w sekcjach Our work / How it works; duży tekst STIX Two Text; kontakt jako ostatni wiersz listy */
+  .paper { --paper: #FFFFFF; --fg: #111111; background: var(--paper); color: var(--fg); }
+  .paper .mkl-row { color: #111111; }
+  .paper .mkl-n { color: rgba(17, 17, 17, .6); }
+  .paper .mkl .tx-text, .paper .mkl-sub { color: rgba(17, 17, 17, .72); }
+  .paper .btn.btn-dark { background: #111111; color: #FFFFFF; }
+  html:not([data-opt="retro"]) .statement p, html:not([data-opt="retro"]) .tx-title, html:not([data-opt="retro"]) .mkl-name, html:not([data-opt="retro"]) .close h2 { font-family: var(--head); font-weight: 400; letter-spacing: -.02em; }
+  html:not([data-opt="retro"]) .mkl-name { line-height: 1; }
+  .mkl-end .mkl-sub { margin-top: 1.5rem; max-width: none; }
+  .mkl-end .tx-btns { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .tx-end { height: 0; margin-top: calc(-50vh + 350px); }  /* tekst po lewej kończy się ok. 176 px nad ramą */
+  .mkl-end .mkl-n::before { content: '(05)'; visibility: hidden; }  /* bez numeru, ale w tej samej kolumnie co punkty */
+  @media (max-width: 809px) { .tx-end { margin-top: 4rem; } }
+  /* Mozaika 3 zdjęć (Marcin 2026-12-12): duże pionowe po lewej, średnie poziome po prawej u góry, małe kwadratowe niżej;
+     każde wyłania się z maski i przesuwa w swoim tempie */
+  .mosaic { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2vw; padding: 0 4vw 0; margin-top: -97px; }  /* 176 px pod tekstem Our work */
+  .mz { margin: 0; overflow: hidden; border-radius: 4px; background: #F2F2F2; }
+  .mz-in { width: 100%; height: 118%; display: grid; place-items: center; will-change: transform; }
+  .mz .ph { color: rgba(17, 17, 17, .7); border-color: rgba(17, 17, 17, .35); }
+  /* artystyczny nieład (Marcin 2026-12-12): każde zdjęcie zaczyna się w innej kolumnie i na innej wysokości, bez obrotów */
+  .mz-1 { grid-column: 1 / span 5; grid-row: 1 / span 2; aspect-ratio: 4 / 5; align-self: start; }
+  .mz-2 { grid-column: 7 / span 5; grid-row: 1; aspect-ratio: 3 / 2; align-self: start; margin-top: 7vw; }
+  .mz-3 { grid-column: 6 / span 3; grid-row: 2; aspect-ratio: 1; align-self: start; margin-top: 3vw; }
+  .mz-4 { grid-column: 10 / span 3; grid-row: 2; aspect-ratio: 1086 / 1258; align-self: start; margin-top: 10vw; }
+  @media (max-width: 809px) {
+    .mosaic { grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 96px 16px; margin-top: 0; }
+    .mz-1 { grid-column: 1 / span 5; grid-row: auto; }
+    .mz-2 { grid-column: 2 / span 5; grid-row: auto; margin-top: 0; }
+    .mz-3 { grid-column: 1 / span 3; grid-row: 3; margin-top: 0; }
+    .mz-4 { grid-column: 4 / span 3; grid-row: 3; margin-top: 12vw; }
+  }
+  /* Napis na zdjęciu po hero (Marcin 2026-12-12): kremowy, STIX, rośnie razem z ramką */
+  .reveal-say { position: absolute; left: 0; right: 0; top: 22%; z-index: 1; margin: 0; text-align: center;
+    font-family: var(--head); font-weight: 400; font-size: var(--fs-1); line-height: 1; letter-spacing: -.02em; color: #EDE4D6;
+    text-shadow: 0 1px 24px rgba(23, 18, 15, .25); }
+  @media (max-width: 809px) { .reveal-say { top: 14%; font-size: 34px; } }

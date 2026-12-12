@@ -1,0 +1,168 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"ViewportBoundary"
+c:I[97367,["$2"],"$b"]
+e:"MetadataBoundary"
+f:I[97367,["$2"],"$e"]
+10:"$Sreact.suspense"
+12:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/14hl730ajq-oy.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap","style"]
+:HL["/css/fonts.css","style"]
+:HL["/css/home.css","style"]
+6:T3573,
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar" id="bar">
+  <a class="mark" id="mark" href="#top" aria-label="Knowble, back to top">KNOWBLE</a>
+  <nav class="nav" id="nav"><div class="links"><a href="/products/"><span class="roll">Products</span></a></div><a class="btn" href="#contact"><span class="roll">Work with us</span><span class="arw" aria-hidden="true"><svg class="a1" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg class="a2" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></a></nav>
+</header>
+<div id="smooth-wrapper"><div id="smooth-content">
+<section class="hero" id="top">
+  <div class="image" id="image"><div class="pic" id="pic"><div class="slide on" data-i="0"><div class="ph"></div></div><div class="slide" data-i="1"><div class="ph"></div></div><div class="slide" data-i="2"><div class="ph"></div></div></div></div>
+  <div class="word" id="word" aria-label="Knowble">
+    <span class="grp know"><span class="ltr">K</span><span class="ltr">N</span><span class="ltr">O</span><span class="ltr">W</span></span>
+    <span class="grp ble"><span class="ltr a" id="a">A</span><span class="ltr">B</span><span class="ltr">L</span><span class="ltr">E</span></span>
+  </div>
+  <div class="ui" id="ui">
+    <div class="copy"><p><span class="ln">Digital products</span> <span class="ln">built for your audience.</span></p><div class="thumbs" role="group" aria-label="Hero image"><button class="thumb" aria-pressed="true" data-i="0" aria-label="Show image 1"><span class="tpic"></span><span class="tmeta"><span class="tnum">01</span><span class="tcap">Digital<br>products</span></span></button><button class="thumb" aria-pressed="false" data-i="1" aria-label="Show image 2"><span class="tpic"></span><span class="tmeta"><span class="tnum">02</span><span class="tcap">Built with<br>creators</span></span></button><button class="thumb" aria-pressed="false" data-i="2" aria-label="Show image 3"><span class="tpic"></span><span class="tmeta"><span class="tnum">03</span><span class="tcap">For the people<br>who follow you</span></span></button></div></div>
+    
+  </div>
+</section>
+
+<section class="statement">
+  <p class="st1"><span class="ln">Your audience</span></p>
+  <p class="st2"><span class="ln">trusts you with their problems.</span> <span class="ln">We build the products that solve them.</span> <span class="ln">Research, specialists and the voice of</span> <span class="ln">your community, in one product.</span></p>
+</section>
+
+
+<section class="reveal" id="reveal" aria-label="Where it starts">
+    <div class="frame" id="frame"><div class="inner" id="frameInner"><div class="ph-img g4img" role="img" aria-label="A man at a desk with an old computer, alone in a wide green field"></div></div><p class="reveal-say">We'll do the research.</p></div>
+</section>
+
+<div class="paper">
+<!-- What we make: Accordion Strips z Details Vault (kod 1:1); przypięcie przez ScrollTrigger zamiast sticky (ScrollSmoother) -->
+<!-- What we make: sekcja apartamentów Casa Momo (Details casamomo-a47781, wartości z ich kodu) -->
+<!-- What we make i How it works: sam tekst, układ bloku tekstu z Aventura Dental Arts (Details aventuradentalarts-rknrif):
+     tytuł na środku, pod nim tekst przesunięty w prawo (z lewej puste miejsce po ich zdjęciu), tekst odsłaniany liniami -->
+<section class="tx mkl" id="make" aria-labelledby="make-h">
+  <!-- Our work (Marcin 2026-12-12) wg Harvest Hall: tekst po lewej stoi, po prawej wiersze produktów rozjaśniają się jak zdanie pod hero.
+       Wersja How it works 2 (?how=2): po produktach tekst po lewej wyjeżdża, wjeżdża How it works, a po prawej punkty warunków -->
+  <div class="mkl-intro">
+    <div class="mkl-a">
+    <h2 id="make-h" class="tx-title">Our work</h2>
+    <div class="tx-text" data-lines><p>Digital products that solve one specific problem for one specific audience: ebooks, plans, guides, websites and apps that take someone from where they are to where they want to be. Each one is built on research: studies, market analysis, specialists, people with years in the field and the voice of its community. An independent specialist checks it before it goes on sale, and it sells in its own Whop store, under your name or the Knowble brand.</p></div>
+    </div>
+    <div class="mkl-b how2-only">
+      <h2 id="how2-h" class="tx-title">How it works</h2>
+      <div class="tx-text"><p>We pick a niche, find a problem the people in it actually live with and build the product. You review it for free, under a short evaluation agreement that commits neither of us to anything. You add your own tips and approve the final version. We run the store, the product page, sales, delivery and refunds. You promote it your way, with no post quotas, and we can help with a marketing plan.</p></div>
+    </div>
+  </div>
+  <ol class="mkl-list" aria-label="Product types">
+    <li class="mkl-row" data-k="0"><span class="mkl-n">(01)</span><span class="mkl-name">Ebooks</span><span class="mkl-pic"><img src="/images/opt/mk-reader.webp" width="948" height="742" alt="An e-reader with an ebook on screen" loading="lazy" decoding="async"></span></li>
+    <li class="mkl-row" data-k="1"><span class="mkl-n">(02)</span><span class="mkl-name">Plans &amp;<br>Guides</span><span class="mkl-pic"><img src="/images/opt/mk-book.webp" width="1000" height="691" alt="An open Knowble guide" loading="lazy" decoding="async"></span></li>
+    <li class="mkl-row" data-k="2"><span class="mkl-n">(03)</span><span class="mkl-name">Websites</span><span class="mkl-pic"><img src="/images/opt/mk-laptop.webp" width="937" height="596" alt="A laptop showing the Knowble website" loading="lazy" decoding="async"></span></li>
+    <li class="mkl-row" data-k="3"><span class="mkl-n">(04)</span><span class="mkl-name">Apps</span><span class="mkl-pic"><img src="/images/opt/mk-phone.webp" width="617" height="854" alt="A phone with a Knowble planning app" loading="lazy" decoding="async"></span></li>
+    <li class="mkl-row mkl-pt how2-only"><span class="mkl-n">(01)</span><span class="mkl-name">Up to 50%</span><span class="mkl-sub">of net revenue from every sale, straight to your Whop balance</span></li>
+    <li class="mkl-row mkl-pt how2-only"><span class="mkl-n">(02)</span><span class="mkl-name">No upfront cost</span><span class="mkl-sub">you pay nothing to start</span></li>
+    <li class="mkl-row mkl-pt how2-only"><span class="mkl-n">(03)</span><span class="mkl-name">Free review</span><span class="mkl-sub">see the product before you commit to anything</span></li>
+    <li class="mkl-row mkl-pt how2-only"><span class="mkl-n">(04)</span><span class="mkl-name">From 7 days</span><span class="mkl-sub">to a product ready to sell</span></li>
+    <li class="mkl-row mkl-pt mkl-end how2-only"><span class="mkl-n"></span><span class="mkl-name">Talk to us</span><span class="mkl-sub"><div class="tx-btns">
+      <a class="btn btn-dark" href="mailto:hello@getknowble.com"><span class="roll">hello@getknowble.com</span><span class="arw" aria-hidden="true"><svg class="a1" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg class="a2" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></a>
+      <a class="btn btn-dark" href="https://www.instagram.com/getknowble" target="_blank" rel="noopener"><span class="roll">Instagram @getknowble</span><span class="arw" aria-hidden="true"><svg class="a1" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg class="a2" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></a>
+    </div></span></li>
+  </ol>
+</section>
+<section class="make-retro" id="menu">
+  <div class="menu">
+    <h2>The menu</h2>
+    <p class="sub">Served to your audience, made by us.</p>
+    <ul>
+      <li><b>Ebooks</b><i></i><span>Read on any device</span></li>
+      <li><b>Plans</b><i></i><span>Step by step</span></li>
+      <li><b>Trackers</b><i></i><span>Progress you can see</span></li>
+      <li><b>Apps</b><i></i><span>In your pocket</span></li>
+    </ul>
+  </div>
+</section>
+<section class="mosaic" aria-label="Photographs">
+  <!-- Mozaika (Marcin 2026-12-12): 3 zdjęcia od Marcina (gazeta, espresso, maszyna do pisania), każde innego rozmiaru -->
+  <figure class="mz mz-1"><div class="mz-in" role="img" aria-label="A person on a bench hidden behind an open newspaper, a bus blurring past" style="background:url('/images/opt/mz-1.webp') 50% 45% / cover"></div></figure>
+  <figure class="mz mz-2"><div class="mz-in" role="img" aria-label="An espresso on a saucer, seen from above on blue and cream patterned tiles" style="background:url('/images/opt/mz-2.webp') 50% 55% / cover"></div></figure>
+  <figure class="mz mz-4"><div class="mz-in" role="img" aria-label="A tangled line labelled Problem unwinding into a neat spiral labelled Solved" style="background:url('/images/opt/mz-4.webp?v=3') 50% 50% / cover"></div></figure>
+  <figure class="mz mz-3"><div class="mz-in" role="img" aria-label="A sheet in a typewriter reading: What's your story?" style="background:url('/images/opt/mz-3.webp') 50% 40% / cover"></div></figure>
+</section>
+<section class="tx mkl" id="how" aria-labelledby="how-h">
+  <!-- How it works (Marcin 2026-12-12): ten sam układ co Our work, tekst po lewej stoi, punkty po prawej -->
+  <div class="mkl-intro">
+    <div class="mkl-a">
+      <h2 id="how-h" class="tx-title">How it works</h2>
+      <div class="tx-text" data-lines><p>We pick a niche, find a problem the people in it actually live with and build the product. You review it for free, under a short evaluation agreement that commits neither of us to anything. You add your own tips and approve the final version. We run the store, the product page, sales, delivery and refunds. You promote it your way, with no post quotas, and we can help with a marketing plan.</p></div>
+    </div>
+  </div>
+  <ol class="mkl-list" aria-label="The terms in short">
+    <li class="mkl-row mkl-pt"><span class="mkl-n">(01)</span><span class="mkl-name">Up to 50%</span><span class="mkl-sub">of net revenue from every sale, straight to your Whop balance</span></li>
+    <li class="mkl-row mkl-pt"><span class="mkl-n">(02)</span><span class="mkl-name">No upfront cost</span><span class="mkl-sub">you pay nothing to start</span></li>
+    <li class="mkl-row mkl-pt"><span class="mkl-n">(03)</span><span class="mkl-name">Free review</span><span class="mkl-sub">see the product before you commit to anything</span></li>
+    <li class="mkl-row mkl-pt"><span class="mkl-n">(04)</span><span class="mkl-name">From 7 days</span><span class="mkl-sub">to a product ready to sell</span></li>
+    <li class="mkl-row mkl-pt mkl-end"><span class="mkl-n"></span><span class="mkl-name">Talk to us</span><span class="mkl-sub"><div class="tx-btns">
+      <a class="btn btn-dark" href="mailto:hello@getknowble.com"><span class="roll">hello@getknowble.com</span><span class="arw" aria-hidden="true"><svg class="a1" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg class="a2" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></a>
+      <a class="btn btn-dark" href="https://www.instagram.com/getknowble" target="_blank" rel="noopener"><span class="roll">Instagram @getknowble</span><span class="arw" aria-hidden="true"><svg class="a1" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg class="a2" viewBox="0 0 10 10"><path d="M2 8 8 2M3.2 2H8v4.8" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></a>
+    </div></span></li>
+  </ol>
+</section>
+<div class="tx-end" aria-hidden="true"></div>
+
+
+
+
+
+
+</div>
+
+<section class="close" id="contact">
+  <div class="close-stage">
+  <div class="close-img" role="img" aria-label="A person looking into an empty gilded frame in a dark gallery"></div>
+  <div class="close-copy">
+    <h2><span class="l1">Have an audience?</span> <span class="l2">Let's build for it.</span></h2>
+  </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="glass">
+    <div class="fbrand">
+      <a class="fmark" href="#top" aria-label="Knowble, back to top">KNOWBLE</a>
+      <!-- Linki do profili do podmiany (Marcin podepnie adresy) -->
+      <div class="social">
+        <a href="https://www.instagram.com/getknowble" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+    <nav class="fcol" aria-label="Footer">
+      <a href="/products/">Products</a>
+    </nav>
+    <div class="fcontact">
+      <div><span class="lbl">Email</span><a href="mailto:hello@getknowble.com">hello@getknowble.com</a></div>
+      <div><span class="lbl">Phone</span><a href="tel:+48517097685">+48 517 097 685</a></div>
+    </div>
+  </div>
+  <div class="legal"><span>2026 © Knowble</span><nav class="legal-links" aria-label="Legal"><a href="/privacy-policy/">Privacy policy</a><a href="/terms/">Terms and conditions</a><a href="/cookie-policy/">Cookie policy</a></nav><span>Made by Marcin Wucke</span></div>
+</footer>
+
+</div></div>
+
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link",null,{"rel":"stylesheet","href":"/css/home.css","precedence":"default"}],["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$6"}}],"$L7","$L8"],["$L9"],"$La"]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/14hl730ajq-oy.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-opt":"italia","data-how":"1","data-font":"hanken","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","link",null,{"rel":"stylesheet","href":"https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap"}],["$","link",null,{"rel":"stylesheet","href":"/css/fonts.css"}]]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Lc",null,{"children":"$Ld"}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/14hl730ajq-oy.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"9n2sL6Qkzj_D1TeJPbEdG"}
+13:"/_next/static/chunks/1y_bfoh615tr7.js"
+14:I[79520,["$2","$13"],""]
+15:I[97367,["$2"],"OutletBoundary"]
+7:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.__BASE__=\"\";"}}]
+8:["$","$L14",null,{"src":"/js/home.js","strategy":"afterInteractive"}]
+9:["$","script","script-0",{"src":"/_next/static/chunks/1y_bfoh615tr7.js","async":true,"nonce":"$undefined"}]
+a:["$","$L15",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#17120F"}]]
+17:I[27201,["$2"],"IconMark"]
+11:[["$","title","0",{"children":"Knowble: research-backed digital products for creators"}],["$","meta","1",{"name":"description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","meta","2",{"property":"og:title","content":"Knowble: research-backed digital products for creators"}],["$","meta","3",{"property":"og:description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","meta","4",{"property":"og:url","content":"https://getknowble.com/"}],["$","meta","5",{"property":"og:site_name","content":"Knowble"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Knowble: research-backed digital products for creators"}],["$","meta","9",{"name":"twitter:description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","link","10",{"rel":"icon","href":"/icon.svg?icon.28f7gorl1za5k.svg","sizes":"any","type":"image/svg+xml"}],["$","$L17","11",{}]]
+16:null
