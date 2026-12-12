@@ -264,7 +264,12 @@ function setOpt(o) {
 
 /* Safari na telefonie zgłasza zmianę rozmiaru przy każdym schowaniu paska adresu: intro odtwarzamy ponownie tylko
    przy zmianie szerokości w trakcie samego intro; po intro przeliczamy tylko wysokość liter (bez skoku na górę) */
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measureCap, 250); });  /* Marcin 2026-12-12: intro tylko przy wejściu i odświeżeniu */
+let rt, introW = innerWidth; addEventListener('resize', () => {
+  /* Marcin 2026-12-12: zmiana szerokości okna w trakcie wejścia rozjeżdżała KNOW/BLE (pozycje liczone w px na starcie);
+     wtedy wejście przeskakuje do końca, a końcowy układ (x/y 0) dopasowuje się sam. Tylko szerokość: pasek Safari zmienia wysokość */
+  if (tl && tl.isActive() && innerWidth !== introW) tl.progress(1);
+  introW = innerWidth;
+  clearTimeout(rt); rt = setTimeout(measureCap, 250); });  /* Marcin 2026-12-12: intro tylko przy wejściu i odświeżeniu */
 /* powrót przyciskiem Wstecz (bfcache): intro do końca i przewijanie odblokowane */
 addEventListener('pageshow', e => { if (e.persisted) { tl && tl.progress(1); document.documentElement.classList.remove('pre'); unlock(); } });
 
