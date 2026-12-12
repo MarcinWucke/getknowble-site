@@ -199,6 +199,8 @@ function play() {
   // nasze: brakujące A wraca, gdy wszystko już stoi
     .fromTo(aLetter, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1, ease: 'power1.inOut' }, T_CORNER + 2);
   document.documentElement.classList.remove('pre');
+  // zabezpieczenie: przewijanie odblokowane najpóźniej po 6 s, nawet gdy oś czasu się zatrzyma
+  clearTimeout(play.safe); play.safe = setTimeout(unlock, 6000);
 }
 
 const OPT = n => (window.__BASE__ || '') + '/images/opt/' + n + (innerWidth < 810 ? '-m' : '') + '.webp';
@@ -262,7 +264,9 @@ function setOpt(o) {
 
 /* Safari na telefonie zgłasza zmianę rozmiaru przy każdym schowaniu paska adresu: intro odtwarzamy ponownie tylko
    przy zmianie szerokości w trakcie samego intro; po intro przeliczamy tylko wysokość liter (bez skoku na górę) */
-let rt, lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { if (locked) play(); else measureCap(); }, 250); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measureCap, 250); });  /* Marcin 2026-12-12: intro tylko przy wejściu i odświeżeniu */
+/* powrót przyciskiem Wstecz (bfcache): intro do końca i przewijanie odblokowane */
+addEventListener('pageshow', e => { if (e.persisted) { tl && tl.progress(1); document.documentElement.classList.remove('pre'); unlock(); } });
 
 // ---------- Ruch przy przewijaniu (zmierzony na Casa Momo) ----------
 // 1. Wygładzone przewijanie: strona dogania kółko w ok. 1 s (u nich Lenis, ~8% drogi na klatkę).
@@ -287,7 +291,8 @@ document.querySelectorAll('.paper').forEach(sec => ScrollTrigger.create({
   trigger: sec, start: 'top 40px', end: 'bottom 40px',
   onToggle: self => barEl.classList.toggle('on-light', self.isActive) }));
 // Stopka wjeżdża na nieruchome zdjęcie: przypinamy sekcję zamknięcia na czas przewijania stopki
-if (!reduce) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
+const TOUCH = matchMedia('(pointer: coarse)').matches;  /* iPhone, iPad: natywne przewijanie, bez przypinania obrazu z ramą */
+if (!reduce && !TOUCH) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
 const markEl = document.getElementById('mark');
 
 if (reduce) {
@@ -346,7 +351,7 @@ if (reduce) {
       onToggle: st => { gsap.ticker.remove(tick); if (st.isActive) gsap.ticker.add(tick); else corners(); } });
   };
   grow(frame, '#reveal');
-  grow(document.getElementById('closeFrame'), '.close');
+  if (!TOUCH) grow(document.getElementById('closeFrame'), '.close');
   // ParallaxImage (kod): warstwa -15% -> +15% przez cały przejazd ramki przez ekran
   gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
     scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom top', scrub: true } });
