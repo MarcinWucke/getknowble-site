@@ -647,8 +647,10 @@
     .mm-t > span + span { transform: translateY(100%); }
     .mm-open .mm-t > span:first-child { transform: translateY(-100%); }
     .mm-open .mm-t > span + span { transform: none; }
-    .mmenu { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; visibility: hidden;
+    /* zamknięte menu jest display: none: Safari (iOS 26) barwi pasek na dole kolorem stałych warstw przy krawędzi, nawet niewidocznych */
+    .mmenu { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; visibility: hidden;
       background: #17120F; color: #EDE4D6; transition: opacity .5s cubic-bezier(.44, 0, .56, 1), visibility 0s linear .5s; }
+    .mm-show .mmenu { display: block; }
     .mm-open .mmenu { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s cubic-bezier(.44, 0, .56, 1); }
     .mmenu nav { position: absolute; left: var(--m, 16px); top: 27svh; display: flex; flex-direction: column; gap: 6px; }
     .mmenu a { display: block; overflow: hidden; color: inherit; text-decoration: none; font-family: var(--body, inherit);
@@ -667,3 +669,5 @@
     .mm-btn, .mm-t > span, .mmenu, .mmenu a > span, .mm-open .mmenu, .mm-open .mmenu a > span { transition: none !important; }
   }
   /* koniec menu na telefonie */
+  /* góra Safari (kolor tła strony) jak sekcja pod paskiem: biała na białych sekcjach (Marcin 2026-12-12) */
+  html.top-light { background: #FFFFFF; }

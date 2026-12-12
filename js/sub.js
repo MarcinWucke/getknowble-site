@@ -8,7 +8,11 @@ const run = () => {
   if (!btn || !panel) return;
   const head = btn.closest('header') || document.documentElement;
   const stop = e => { if (head.classList.contains('mm-open')) e.preventDefault(); };
+  let hideT = 0;
   const set = open => {
+    clearTimeout(hideT);
+    if (open) { head.classList.add('mm-show'); void panel.offsetWidth; }
+    else hideT = setTimeout(() => { if (!head.classList.contains('mm-open')) head.classList.remove('mm-show'); }, 550);
     head.classList.toggle('mm-open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');

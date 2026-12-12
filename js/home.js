@@ -334,7 +334,7 @@ const frame = document.getElementById('frame'), frameInner = document.getElement
 const barEl = document.getElementById('bar');
 document.querySelectorAll('.paper').forEach(sec => ScrollTrigger.create({
   trigger: sec, start: 'top 40px', end: 'bottom 40px',
-  onToggle: self => barEl.classList.toggle('on-light', self.isActive) }));
+  onToggle: self => { barEl.classList.toggle('on-light', self.isActive); document.documentElement.classList.toggle('top-light', self.isActive); } }));
 // Stopka wjeżdża na nieruchome zdjęcie: przypinamy sekcję zamknięcia na czas przewijania stopki
 // na dotyku obraz przykleja się przez CSS sticky (jak przypięcia w Casa Momo), skryptem tylko z myszą
 if (!reduce && !TOUCH) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
@@ -427,7 +427,11 @@ function smoothPath(w, h, rad, sm) {
   if (!btn || !panel) return;
   const head = btn.closest('header') || document.documentElement;
   const stop = e => { if (head.classList.contains('mm-open')) e.preventDefault(); };
+  let hideT = 0;
   const set = open => {
+    clearTimeout(hideT);
+    if (open) { head.classList.add('mm-show'); void panel.offsetWidth; }
+    else hideT = setTimeout(() => { if (!head.classList.contains('mm-open')) head.classList.remove('mm-show'); }, 550);
     head.classList.toggle('mm-open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');

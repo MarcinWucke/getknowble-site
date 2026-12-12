@@ -1,7 +1,7 @@
 :HL["/_next/static/chunks/0tbx8ua8mu-dm.css","style"]
 :HL["/_next/static/chunks/39gn1dliqz54d.css","style"]
 :HL["/css/fonts.css","style"]
-:HL["/css/sub.css?v=9c6f5d666b","style"]
+:HL["/css/sub.css?v=ed05dba88f","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"privacy","h":96,"c":"$Q2"}]]
-0:{"b":"IwiFBZ7irJJzCYQQsg18P","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"zN9CVzgt9EfSrMBH54E4O","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
