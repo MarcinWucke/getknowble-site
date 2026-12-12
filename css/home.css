@@ -614,7 +614,12 @@
   html.pre #image { clip-path: inset(50% 50% 50% 50%); }
   /* Dotyk (iPhone): natywne przewijanie, obraz z ramą przykleja się przez CSS sticky, stopka wjeżdża na niego ujemnym marginesem */
   html.touch .close { height: auto; overflow: visible; container-type: normal; background: #17120F; }
-  html.touch .close-frame { position: sticky; top: 0; height: 100vh; height: 100svh; container-type: size; }
+  /* 100lvh: grafika sięga pod paski Safari (bez brązowych pasów na dole, Marcin 2026-12-12) */
+  html.touch .close-frame { position: sticky; top: 0; height: 100vh; height: 100lvh; container-type: size; }
+  /* Safari (iOS 26) barwi paski kolorem tła przyklejonej (sticky) warstwy i trzyma go po powrocie na górę (Marcin 2026-12-12):
+     przyklejona ramka bez własnego koloru tła, brąz daje warstwa pod spodem */
+  html.touch .close-frame { background: none; }
+  html.touch .close-frame::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #17120F; }
   html.touch .close::after { content: ""; display: block; height: var(--fh, 100svh); }
   html.touch footer.foot { margin-top: calc(-1 * var(--fh, 100svh)); }
   /* Dotyk: ruch hero i zdjęcia pod hero w CSS (animation-timeline), liczony przez Safari razem z przewijaniem.
@@ -669,5 +674,14 @@
     .mm-btn, .mm-t > span, .mmenu, .mmenu a > span, .mm-open .mmenu, .mm-open .mmenu a > span { transition: none !important; }
   }
   /* koniec menu na telefonie */
+  /* Hero na dotyku sięga pod paski Safari (Marcin 2026-12-12): wysokość 100lvh, a napisy, BLE i miniatury
+     podniesione o wysokość pasków, żeby zostały w widocznej części ekranu */
+  @media (hover: none) and (pointer: coarse) {
+    .hero { --bars: calc(100lvh - 100svh); height: 100lvh; }
+    .hero .ble { bottom: calc(var(--m) - .035em + var(--bars)); }
+    .hero .copy { bottom: calc(var(--m) - 4px + var(--bars)); }
+    /* trawa pod hero: też pełna wysokość ekranu z paskami (przy przewijaniu Safari chowa paski) */
+    .reveal { height: 100lvh; }
+  }
   /* góra Safari (kolor tła strony) jak sekcja pod paskiem: biała na białych sekcjach (Marcin 2026-12-12) */
   html.top-light { background: #FFFFFF; }
