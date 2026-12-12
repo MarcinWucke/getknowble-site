@@ -622,6 +622,12 @@
   html.touch .close-frame::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #17120F; }
   html.touch .close::after { content: ""; display: block; height: var(--fh, 100svh); }
   html.touch footer.foot { margin-top: calc(-1 * var(--fh, 100svh)); }
+  /* Safari 26 po zobaczeniu przyklejonej (sticky) warstwy przy krawędzi barwi dolny pasek na sztywno do końca wizyty (nagranie Marcina 2026-12-13).
+     Gdy Safari obsługuje animacje sterowane przewijaniem, ramka nie jest sticky: stoi w miejscu dzięki przesunięciu liczonemu z przewijania.
+     Zakres contain: od chwili, gdy góra sekcji dotyka góry ekranu, do chwili, gdy jej dół dotyka dołu ekranu; przesunięcie = ta sama droga */
+  html.touch-css .close { view-timeline: --kn-close block; }
+  html.touch-css .close-frame { position: relative; animation: kn-hold linear both; animation-timeline: --kn-close; animation-range: contain 0% contain 100%; }
+  @keyframes kn-hold { from { translate: 0 0; } to { translate: 0 calc(100lvh + var(--fh, 100svh) - 100dvh); } }
   /* Dotyk: ruch hero i zdjęcia pod hero w CSS (animation-timeline), liczony przez Safari razem z przewijaniem.
      Te same zakresy co w skrypcie: hero od góry do wyjazdu, zdjęcie rośnie od wejścia do pełnego wejścia, obraz w środku -15% -> 15% */
   html.touch-css .hero { view-timeline: --kn-hero block; }
