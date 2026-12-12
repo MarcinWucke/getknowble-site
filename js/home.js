@@ -271,7 +271,7 @@ addEventListener('pageshow', e => { if (e.persisted) { tl && tl.progress(1); doc
 // ---------- Ruch przy przewijaniu (zmierzony na Casa Momo) ----------
 // 1. Wygładzone przewijanie: strona dogania kółko w ok. 1 s (u nich Lenis, ~8% drogi na klatkę).
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-var smoother = reduce ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: false });
+var smoother = reduce ? null : ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1, effects: true, smoothTouch: .1, normalizeScroll: true });  /* Marcin 2026-12-12: na iPhonie przewijanie i animacje w tej samej klatce, nic nie skacze */
 // Linki w pasku: przewijanie do sekcji przez smoother
 document.querySelectorAll('.bar a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.querySelector(a.getAttribute('href')); if (!t) return;
@@ -291,11 +291,7 @@ document.querySelectorAll('.paper').forEach(sec => ScrollTrigger.create({
   trigger: sec, start: 'top 40px', end: 'bottom 40px',
   onToggle: self => barEl.classList.toggle('on-light', self.isActive) }));
 // Stopka wjeżdża na nieruchome zdjęcie: przypinamy sekcję zamknięcia na czas przewijania stopki
-const TOUCH = matchMedia('(pointer: coarse)').matches;  /* iPhone, iPad: natywne przewijanie, bez przypinania obrazu z ramą */
-if (TOUCH && !reduce) { document.documentElement.classList.add('touch');
-  const setFh = () => document.documentElement.style.setProperty('--fh', document.querySelector('footer.foot').offsetHeight + 'px');
-  setFh(); addEventListener('resize', setFh); document.fonts.ready.then(() => { setFh(); ScrollTrigger.refresh(); }); }
-if (!reduce && !TOUCH) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
+if (!reduce) ScrollTrigger.create({ trigger: '.close', start: 'top top', end: () => '+=' + document.querySelector('footer.foot').offsetHeight, pin: true, pinSpacing: false });
 const markEl = document.getElementById('mark');
 
 if (reduce) {
@@ -306,10 +302,10 @@ if (reduce) {
 } else {
   // 1b. Zdjęcie w hero jedzie wolniej niż strona: przesuwa się w dół o 15% wysokości ekranu, gdy hero wyjeżdża
   // na dotyku bez przesuwania i skalowania: Safari liczy je za przewijaniem, więc zdjęcia skakały (zostaje samo gaśnięcie)
-  if (!TOUCH) gsap.to('.slide', { y: () => innerHeight * .15, ease: 'none',
+  gsap.to('.slide', { y: () => innerHeight * .15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   // 2. Hero przy wyjeżdżaniu: gaśnie do 20% i rośnie do 103%, krok w krok z przewijaniem
-  gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: TOUCH ? 1 : 1.03, ease: 'none',
+  gsap.to(['#image', '#word', '.copy'], { opacity: .2, scale: 1.03, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // 3. Mały napis KNOWBLE w pasku: pojawia się raz, gdy wielkie KNOW zniknie (przenikanie 0,5 s)
   ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(innerHeight * .6) + ' top',
@@ -355,7 +351,7 @@ if (reduce) {
       onToggle: st => { gsap.ticker.remove(tick); if (st.isActive) gsap.ticker.add(tick); else corners(); } });
   };
   grow(frame, '#reveal');
-  if (!TOUCH) grow(document.getElementById('closeFrame'), '.close');
+  grow(document.getElementById('closeFrame'), '.close');
   // ParallaxImage (kod): warstwa -15% -> +15% przez cały przejazd ramki przez ekran
   gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
     scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom top', scrub: true } });

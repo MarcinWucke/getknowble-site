@@ -610,9 +610,3 @@
   /* Od pierwszej klatki do startu intro hero jest ukryte (klasa pre z head), żeby nie mignęło przed animacją */
   html.pre #word, html.pre #ui, html.pre #nav { visibility: hidden; }
   html.pre #image { clip-path: inset(50% 50% 50% 50%); }
-  /* Ekrany dotykowe (iPhone): natywne przewijanie, więc obraz z ramą przykleja się przez position: sticky,
-     a stopka wjeżdża na niego ujemnym marginesem (bez przypinania skryptem, które drgało) */
-  html.touch .close { height: auto; overflow: visible; container-type: normal; background: #17120F; }
-  html.touch .close::after { content: ""; display: block; height: var(--fh, 100svh); }  /* miejsce, w którym obraz stoi, a stopka na niego wjeżdża */
-  html.touch .close-frame { position: sticky; top: 0; height: 100vh; height: 100svh; container-type: size; }
-  html.touch footer.foot { margin-top: calc(-1 * var(--fh, 100svh)); }
