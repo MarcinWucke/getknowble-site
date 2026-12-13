@@ -623,9 +623,10 @@
      Ramka nie jest sticky: stoi w miejscu, bo przesuwa się w dół dokładnie o tyle, o ile przewinięto od chwili, gdy góra sekcji
      dotknęła góry ekranu (exit-crossing), aż do wysokości stopki. Liczone w pikselach, bez jednostek zależnych od pasków */
   html.touch-css .close { view-timeline: --kn-close block; }
-  html.touch-css .close-frame { position: relative; animation: kn-hold linear both; animation-timeline: --kn-close;
+  /* transform z własną warstwą (Marcin 2026-12-13: ramka drgała przy przewijaniu w górę); Safari liczy go razem z przewijaniem */
+  html.touch-css .close-frame { position: relative; will-change: transform; animation: kn-hold linear both; animation-timeline: --kn-close;
     animation-range: exit-crossing 0px exit-crossing var(--fh, 100svh); }
-  @keyframes kn-hold { from { translate: 0 0; } to { translate: 0 var(--fh, 100svh); } }
+  @keyframes kn-hold { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--fh, 100svh), 0); } }
   /* Dotyk: ruch hero i zdjęcia pod hero w CSS (animation-timeline), liczony przez Safari razem z przewijaniem.
      Te same zakresy co w skrypcie: hero od góry do wyjazdu, zdjęcie rośnie od wejścia do pełnego wejścia, obraz w środku -15% -> 15% */
   html.touch-css .hero { view-timeline: --kn-hero block; }

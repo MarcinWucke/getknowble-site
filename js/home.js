@@ -336,8 +336,11 @@ document.querySelectorAll('.roll').forEach(r => {
 });
 const frame = document.getElementById('frame'), frameInner = document.getElementById('frameInner');
 const barEl = document.getElementById('bar');
+// przełączenie na środku paska (Marcin 2026-12-13: przy 40 px ciemne napisy zostawały na ciemnym zdjęciu)
+const barMid = () => { const el = [...barEl.querySelectorAll('#nav, #mmBtn')].find(x => x.offsetParent) || barEl;
+  const r = el.getBoundingClientRect(); return Math.round(r.top + r.height / 2) || 40; };
 document.querySelectorAll('.paper').forEach(sec => ScrollTrigger.create({
-  trigger: sec, start: 'top 40px', end: 'bottom 40px',
+  trigger: sec, start: () => 'top ' + barMid(), end: () => 'bottom ' + barMid(),
   onToggle: self => { barEl.classList.toggle('on-light', self.isActive); document.documentElement.classList.toggle('top-light', self.isActive); } }));
 // Stopka wjeżdża na nieruchome zdjęcie: przypinamy sekcję zamknięcia na czas przewijania stopki
 // na dotyku obraz przykleja się przez CSS sticky (jak przypięcia w Casa Momo), skryptem tylko z myszą
