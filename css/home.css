@@ -614,22 +614,18 @@
   html.pre #image { clip-path: inset(50% 50% 50% 50%); }
   /* Dotyk (iPhone): natywne przewijanie, obraz z ramą przykleja się przez CSS sticky, stopka wjeżdża na niego ujemnym marginesem */
   html.touch .close { height: auto; overflow: visible; container-type: normal; background: #17120F; }
-  /* 100lvh: grafika sięga pod paski Safari (bez brązowych pasów na dole, Marcin 2026-12-12) */
+  /* 100lvh (Marcin 2026-12-13, nagranie): przy schowanych paskach Safari ekran jest wyższy i pod ramką 100svh zostawał brązowy pas
+     z dołem stopki; ramka sięga do dołu w obu stanach (przesunięcie liczone w pikselach, więc nie płynie) */
   html.touch .close-frame { position: sticky; top: 0; height: 100vh; height: 100lvh; container-type: size; }
-  /* Safari (iOS 26) barwi paski kolorem tła przyklejonej (sticky) warstwy i trzyma go po powrocie na górę (Marcin 2026-12-12):
-     przyklejona ramka bez własnego koloru tła, brąz daje warstwa pod spodem */
-  html.touch .close-frame { background: none; }
-  html.touch .close-frame::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #17120F; }
   html.touch .close::after { content: ""; display: block; height: var(--fh, 100svh); }
   html.touch footer.foot { margin-top: calc(-1 * var(--fh, 100svh)); }
-  /* Safari 26 po zobaczeniu przyklejonej (sticky) warstwy przy krawędzi barwi dolny pasek na sztywno do końca wizyty (nagranie Marcina 2026-12-13).
-     Gdy Safari obsługuje animacje sterowane przewijaniem, ramka nie jest sticky: stoi w miejscu dzięki przesunięciu liczonemu z przewijania.
-     Zakres contain: od chwili, gdy góra sekcji dotyka góry ekranu, do chwili, gdy jej dół dotyka dołu ekranu; przesunięcie = ta sama droga */
+  /* Safari 26 po zobaczeniu przyklejonej (sticky) warstwy barwi paski na brąz do końca wizyty (nagranie Marcina 2026-12-13).
+     Ramka nie jest sticky: stoi w miejscu, bo przesuwa się w dół dokładnie o tyle, o ile przewinięto od chwili, gdy góra sekcji
+     dotknęła góry ekranu (exit-crossing), aż do wysokości stopki. Liczone w pikselach, bez jednostek zależnych od pasków */
   html.touch-css .close { view-timeline: --kn-close block; }
-  html.touch-css .close-frame { position: relative; animation: kn-hold linear both; animation-timeline: --kn-close; animation-range: contain 0% contain 100%; }
-  /* ramka o 64 px (wysokość górnego paska Safari) wyższa i na końcu przesunięta o tyle wyżej: na końcu strony wchodzi pod górny pasek Safari */
-  html.touch-css .close-frame { height: calc(100lvh + 64px); }
-  @keyframes kn-hold { from { translate: 0 0; } to { translate: 0 calc(100lvh + var(--fh, 100svh) - 100dvh); } }
+  html.touch-css .close-frame { position: relative; animation: kn-hold linear both; animation-timeline: --kn-close;
+    animation-range: exit-crossing 0px exit-crossing var(--fh, 100svh); }
+  @keyframes kn-hold { from { translate: 0 0; } to { translate: 0 var(--fh, 100svh); } }
   /* Dotyk: ruch hero i zdjęcia pod hero w CSS (animation-timeline), liczony przez Safari razem z przewijaniem.
      Te same zakresy co w skrypcie: hero od góry do wyjazdu, zdjęcie rośnie od wejścia do pełnego wejścia, obraz w środku -15% -> 15% */
   html.touch-css .hero { view-timeline: --kn-hero block; }
@@ -664,25 +660,35 @@
     .mm-open .mm-t > span:first-child { transform: translateY(-100%); }
     .mm-open .mm-t > span + span { transform: none; }
     /* zamknięte menu jest display: none: Safari (iOS 26) barwi pasek na dole kolorem stałych warstw przy krawędzi, nawet niewidocznych */
-    .mmenu { display: none; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; visibility: hidden;
-      background: #17120F; color: #EDE4D6; transition: opacity .5s cubic-bezier(.44, 0, .56, 1), visibility 0s linear .5s; }
+    /* Safari 26 bierze kolor pasków z tła warstwy fixed od razu, bez względu na krycie (nagranie Marcina 2026-12-13: paski brązowe
+       przed środkiem). Dlatego warstwa ma pełne krycie, a przenika samo tło: od przezroczystego do koloru, razem z paskami */
+    /* menu nie jest warstwą fixed (Safari 26 barwiło nią paski od razu i na sztywno): stoi w stronie tam, gdzie jest widok
+       (--mm-y = przewinięcie przy otwarciu), a przewijanie jest wtedy zablokowane; paski pokazują je jak resztę strony */
+    /* zapas 30vh nad i pod widokiem: Safari pokazuje pod paskami stronę leżącą nad i pod widokiem (zrzut Marcina 2026-12-13) */
+    .mmenu { --mm-bg: #17120F; --mm-pad: 30vh; display: none; position: absolute; left: 0; right: 0; top: calc(var(--mm-y, 0px) - var(--mm-pad));
+      height: calc(100vh + 2 * var(--mm-pad)); height: calc(100lvh + 2 * var(--mm-pad));
+      z-index: 9; pointer-events: none; visibility: hidden;
+      background-color: transparent; color: #EDE4D6;
+      transition: background-color .5s cubic-bezier(.44, 0, .56, 1), visibility 0s linear .5s; }
     .mm-show .mmenu { display: block; }
-    .mm-open .mmenu { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .5s cubic-bezier(.44, 0, .56, 1); }
-    .mmenu nav { position: absolute; left: var(--m, 16px); top: 27svh; display: flex; flex-direction: column; gap: 6px; }
+    .mm-open .mmenu { background-color: var(--mm-bg); visibility: visible; pointer-events: auto; transition: background-color .5s cubic-bezier(.44, 0, .56, 1); }
+    .mmenu nav { opacity: 0; transition: opacity .5s cubic-bezier(.44, 0, .56, 1); }
+    .mm-open .mmenu nav { opacity: 1; }
+    .mmenu nav { position: absolute; left: var(--m, 16px); top: calc(var(--mm-pad) + 27svh); display: flex; flex-direction: column; gap: 6px; }
     .mmenu a { display: block; overflow: hidden; color: inherit; text-decoration: none; font-family: var(--body, inherit);
       font-size: var(--fs-1, 36px); line-height: 1.2; padding-bottom: .06em; -webkit-tap-highlight-color: transparent; }
     .mmenu a > span { display: block; transform: translateY(105%); transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
     .mm-open .mmenu a > span { transform: none; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(.12s + var(--k) * .06s); }
     /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */
     .bar.on-light .mm-btn { color: #111111; background: color-mix(in srgb, #111111 8%, transparent); }
-    .bar.on-light .mmenu { background: #FFFFFF; color: #111111; }
+    .bar.on-light .mmenu, html.top-light .mmenu { --mm-bg: #FFFFFF; color: #111111; }
     /* logo w menu jak w Casa Momo: tylko gdy jest w pasku (na hero go nie ma) */
     /* podstrony: przycisk w pasku (flex), pasek nad ekranem menu */
     header.mm-host { position: relative; z-index: 20; }
     header.mm-host .mm-btn { position: relative; top: auto; right: auto; }
   }
   @media (max-width: 809px) and (prefers-reduced-motion: reduce) {
-    .mm-btn, .mm-t > span, .mmenu, .mmenu a > span, .mm-open .mmenu, .mm-open .mmenu a > span { transition: none !important; }
+    .mm-btn, .mm-t > span, .mmenu, .mmenu nav, .mmenu a > span, .mm-open .mmenu, .mm-open .mmenu a > span { transition: none !important; }
   }
   /* koniec menu na telefonie */
   /* Trawa na komputerze (Marcin 2026-12-13): przy płynnym przewijaniu sekcja 100vh tylko przez chwilę
@@ -692,18 +698,5 @@
     .reveal { height: 130vh; }
     .reveal-say { top: 17%; }
   }
-  /* Hero na dotyku sięga pod paski Safari (Marcin 2026-12-12): wysokość 100lvh, a napisy, BLE i miniatury
-     podniesione o wysokość pasków, żeby zostały w widocznej części ekranu */
-  @media (hover: none) and (pointer: coarse) {
-    /* --ext: zapas pod paski Safari 26 (z nagrań Marcina ok. 64 px); zdjęcie wchodzi pod pasek, a napisy zostają w widocznej części */
-    .hero { --ext: 80px; --bars: calc(100lvh - 100svh + var(--ext)); height: calc(100lvh + var(--ext)); }
-    .hero .ble { bottom: calc(var(--m) - .035em + var(--bars)); }
-    .hero .copy { bottom: calc(var(--m) - 4px + var(--bars)); }
-    /* trawa pod hero: też pełna wysokość ekranu z paskami (przy przewijaniu Safari chowa paski) */
-    .reveal { height: calc(100lvh + 160px); }
-  }
   /* góra Safari (kolor tła strony) jak sekcja pod paskiem: biała na białych sekcjach (Marcin 2026-12-12) */
-  /* Safari 26 bierze kolor górnego paska z tła body (html bywa pomijane): oba zmieniają się z sekcją */
-  html.top-light, html.top-light body { background: #FFFFFF; }
-  /* Safari barwi paski na sztywno, gdy przy krawędzi ekranu leży stała warstwa (fixed): na dotyku chowamy niewidoczne ziarno na całym ekranie */
-  @media (hover: none) and (pointer: coarse) { .grain { display: none; } }
+  html.top-light { background: #FFFFFF; }

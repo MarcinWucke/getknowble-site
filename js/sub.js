@@ -6,21 +6,26 @@ const run = () => {
   // Menu na telefonie (Casa Momo, kod Mobile Menu): stuknięcie otwiera ekran w kolorze sekcji pod paskiem (klasa on-light paska)
   const btn = document.getElementById('mmBtn'), panel = document.getElementById('mmenu');
   if (!btn || !panel) return;
-  const head = btn.closest('header') || document.documentElement;
+  const head = btn.closest('header') || document.documentElement, root = document.documentElement;
+  // panel poza paskiem (fixed): zwykła część strony, klasy stanu także na html (podstrony renderują go już poza paskiem)
+  if (panel.closest('header')) document.body.appendChild(panel);
   const stop = e => { if (head.classList.contains('mm-open')) e.preventDefault(); };
   let hideT = 0;
   const set = open => {
     clearTimeout(hideT);
-    if (open) { head.classList.add('mm-show'); void panel.offsetWidth; }
-    else hideT = setTimeout(() => { if (!head.classList.contains('mm-open')) head.classList.remove('mm-show'); }, 550);
-    head.classList.toggle('mm-open', open);
+    if (open) { root.style.setProperty('--mm-y', scrollY + 'px'); head.classList.add('mm-show'); root.classList.add('mm-show'); void panel.offsetWidth; }
+    else hideT = setTimeout(() => { if (!head.classList.contains('mm-open')) { head.classList.remove('mm-show'); root.classList.remove('mm-show'); } }, 550);
+    head.classList.toggle('mm-open', open); root.classList.toggle('mm-open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     panel.setAttribute('aria-hidden', String(!open));
     if (open) panel.querySelector('a').focus({ preventScroll: true, focusVisible: false });
   };
   btn.addEventListener('click', () => set(!head.classList.contains('mm-open')));
-  panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  // link do innej strony: menu zostaje otwarte, aż zasłona przejścia je zakryje (inaczej na chwilę widać stronę pod spodem)
+  panel.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return;
+    const u = new URL(a.href, location.href); if (u.pathname === location.pathname && u.hash) set(false); });
+  addEventListener('pageshow', e => { if (e.persisted) set(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('mm-open')) { set(false); btn.focus(); } });
   addEventListener('touchmove', stop, { passive: false });
   addEventListener('wheel', stop, { passive: false });
