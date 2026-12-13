@@ -309,6 +309,7 @@ if (FIREFOX && !reduce && !TOUCH) {
     cur += (target - cur) * (1 - Math.exp(-6 * dt));
     if (Math.abs(target - cur) < .5) { cur = target; running = false; }
     ours = true; scrollTo(0, cur);
+    ScrollTrigger.update();  // ta sama klatka: efekty liczone od razu z nowej pozycji (bez tego szły ok. 13 px za stroną)
     if (running) requestAnimationFrame(step);
   };
   addEventListener('wheel', e => {
