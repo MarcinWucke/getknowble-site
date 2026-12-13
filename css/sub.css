@@ -54,7 +54,7 @@
     .bar .nav, header .nav { display: none !important; }
     .mm-btn { display: inline-flex; align-items: center; position: absolute; z-index: 2; top: calc(var(--m, 16px) - 10px); right: var(--m, 16px);
       height: var(--navh, 36px); padding: 0 12px; border: 0; border-radius: 2px; cursor: pointer; pointer-events: auto;
-      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-2, 18px); line-height: 1.2; color: #EDE4D6;
+      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-3, 18px); line-height: 1.2; color: #EDE4D6;
       background: color-mix(in srgb, #EDE4D6 8%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       -webkit-tap-highlight-color: transparent; transition: color .5s cubic-bezier(.44, 0, .56, 1), background-color .5s cubic-bezier(.44, 0, .56, 1); }
     .mm-t { display: inline-grid; overflow: hidden; }

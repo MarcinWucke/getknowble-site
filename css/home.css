@@ -118,7 +118,7 @@
   /* Górny pasek: przyklejony poza obszarem wygładzanego przewijania (jak Casa Momo) */
   .bar { position: fixed; z-index: 10; left: 0; right: 0; top: 0; pointer-events: none; }
   /* Marcin 2026-12-12: przyciski paska średnią czcionką (--fs-2), logo 40 px jak w stopce */
-  .bar { --navh: calc(var(--fs-2) * 1.2 + 14px); }
+  .bar { --navh: calc(var(--fs-3) * 1.2 + 14px); }  /* Marcin 2026-12-13: przyciski paska małą czcionką */
   .bar .mark { position: absolute; left: var(--m); top: calc(var(--m) - 10px); height: var(--navh); display: flex; align-items: center;
     font-family: var(--display); font-size: 40px; line-height: 1; color: var(--fg); text-decoration: none; opacity: 0; visibility: hidden; pointer-events: auto; }
   .nav { position: absolute; top: calc(var(--m) - 10px); right: var(--m); display: flex; gap: 4px; }
@@ -152,6 +152,10 @@
   .thumb[data-i="1"] .tpic:not([style]) { filter: hue-rotate(-25deg) brightness(.9); }
   .thumb:hover .tpic, .thumb[aria-pressed="true"] .tpic { opacity: 1; }
   .tmeta { display: flex; flex-direction: column; justify-content: space-between; height: 62px; font-size: 14px; line-height: 1.2; }
+  /* miniatury rosną razem z małą czcionką (Marcin 2026-12-13: na dużym monitorze podpis nie mieścił się w 62 px); przy 17 px wymiary jak dotąd */
+  .thumb { width: calc(var(--fs-3, 17px) * 12.5); }
+  .tpic { width: calc(var(--fs-3, 17px) * 4.47); height: calc(var(--fs-3, 17px) * 3.65); }
+  .tmeta { height: calc(var(--fs-3, 17px) * 3.65); }
   .tnum { color: color-mix(in srgb, var(--fg) 70%, transparent); font-variant-numeric: tabular-nums; }
   .tcap { color: color-mix(in srgb, var(--fg) 70%, transparent); transition: color .3s; }
   .thumb[aria-pressed="true"] .tcap, .thumb:hover .tcap { color: var(--fg); }
@@ -449,7 +453,7 @@
      Instrument Serif: cały tekst. Gambarino: tylko znak KNOWBLE (hero, pasek, stopka) i napis w ramie obrazu.
      Rozmiary: --fs-1 zdanie pod hero i tytuły sekcji, --fs-2 akapity i linki w stopce, --fs-3 drobny tekst
      (pasek, przycisk, podpisy miniatur, etykiety, stopka prawna). Znak KNOWBLE i napis w ramie są częścią obrazu/logo. */
-  :root { --fs-1: max(36px, 5.5vw);  /* Marcin 2026-12-12: mniejszy niż 6,25vw (wcześniej 7,8125vw) */ --fs-2: clamp(18px, 1.39vw, 23px); --fs-3: 15px; }
+  :root { --fs-1: max(36px, calc(5vw + 2px)); --fs-2: clamp(23px, calc(1.57vw + 2px), 28px); --fs-3: clamp(18px, calc(1.18vw + 2px), 22px); }  /* Marcin 2026-12-13: skala ok. 1,3 między małą a średnią na każdym ekranie; duża 5vw (było 5,5vw) */
   html[data-font="instrument"] { --fs-2: clamp(20px, 1.67vw, 28px); --fs-3: 16px; }
   html:not([data-opt="retro"]) .statement p,
   html:not([data-opt="retro"]) .tx-title { font-size: var(--fs-1); line-height: .95; letter-spacing: -.024em; }
@@ -461,7 +465,7 @@
   html:not([data-opt="retro"]) .btn,
   html:not([data-opt="retro"]) .tmeta, html:not([data-opt="retro"]) .cur-lab,
   html:not([data-opt="retro"]) .foot .lbl, html:not([data-opt="retro"]) .foot .legal { font-family: var(--body); font-size: var(--fs-3); }
-  html:not([data-opt="retro"]) .nav a { font-family: var(--body); font-size: var(--fs-2); }
+  html:not([data-opt="retro"]) .nav a { font-family: var(--body); font-size: var(--fs-3); }
   .nav .btn { height: var(--navh); }
   /* Porównanie krojów tekstu (?font=general | satoshi | switzer | instrument) */
   html[data-font="general"] { --body: "General Sans", system-ui, sans-serif; }
@@ -540,7 +544,7 @@
   .mkl-b { position: absolute; left: 0; top: 0; right: 3vw; }
   .mkl-pt .mkl-name { max-width: none; }
   .mkl-pt { grid-template-columns: auto auto; }
-  .mkl-sub { grid-column: 2; max-width: 26rem; margin-top: 1rem; font-size: var(--fs-2); line-height: 1.35;  /* średnia czcionka (Marcin 2026-12-13) */ color: rgba(23, 18, 15, .75); }
+  .mkl-sub { grid-column: 2; max-width: 24rem; margin-top: 1rem; font-size: var(--fs-3); line-height: 1.4;  /* mała czcionka (Marcin 2026-12-13: z powrotem z średniej) */ color: rgba(23, 18, 15, .75); }
   .mkl-row:not(.mkl-pt) + .mkl-pt { margin-top: 10rem; }
   /* wersja 1: lustro Our work, punkty po lewej, tekst po prawej */
   .mkl-rev { grid-template-columns: 58% 42%; }
@@ -655,7 +659,7 @@
     .bar .nav, header .nav { display: none !important; }
     .mm-btn { display: inline-flex; align-items: center; position: absolute; z-index: 2; top: calc(var(--m, 16px) - 10px); right: var(--m, 16px);
       height: var(--navh, 36px); padding: 0 12px; border: 0; border-radius: 2px; cursor: pointer; pointer-events: auto;
-      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-2, 18px); line-height: 1.2; color: #EDE4D6;
+      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-3, 18px); line-height: 1.2; color: #EDE4D6;
       background: color-mix(in srgb, #EDE4D6 8%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       -webkit-tap-highlight-color: transparent; transition: color .5s cubic-bezier(.44, 0, .56, 1), background-color .5s cubic-bezier(.44, 0, .56, 1); }
     .mm-t { display: inline-grid; overflow: hidden; }
