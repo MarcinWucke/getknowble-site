@@ -453,7 +453,7 @@
      Instrument Serif: cały tekst. Gambarino: tylko znak KNOWBLE (hero, pasek, stopka) i napis w ramie obrazu.
      Rozmiary: --fs-1 zdanie pod hero i tytuły sekcji, --fs-2 akapity i linki w stopce, --fs-3 drobny tekst
      (pasek, przycisk, podpisy miniatur, etykiety, stopka prawna). Znak KNOWBLE i napis w ramie są częścią obrazu/logo. */
-  :root { --fs-1: max(36px, calc(5vw + 2px)); --fs-2: clamp(23px, calc(1.57vw + 2px), 28px); --fs-3: clamp(18px, calc(1.18vw + 2px), 22px); }  /* Marcin 2026-12-13: skala ok. 1,3 między małą a średnią na każdym ekranie; duża 5vw (było 5,5vw) */
+  :root { --fs-1: max(36px, calc(5vw + 2px)); --fs-2: clamp(23px, calc(1.57vw + 2px), 28px); --fs-3: clamp(17px, calc(1.18vw + 1px), 21px); }  /* Marcin 2026-12-13: skala ok. 1,3 między małą a średnią na każdym ekranie; duża 5vw (było 5,5vw) */
   html[data-font="instrument"] { --fs-2: clamp(20px, 1.67vw, 28px); --fs-3: 16px; }
   html:not([data-opt="retro"]) .statement p,
   html:not([data-opt="retro"]) .tx-title { font-size: var(--fs-1); line-height: .95; letter-spacing: -.024em; }
