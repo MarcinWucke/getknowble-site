@@ -613,7 +613,7 @@
   html.pre #word, html.pre #ui, html.pre #nav { visibility: hidden; }
   html.pre #image { clip-path: inset(50% 50% 50% 50%); }
   /* Dotyk (iPhone): natywne przewijanie, obraz z ramą przykleja się przez CSS sticky, stopka wjeżdża na niego ujemnym marginesem */
-  html.touch .close { height: auto; overflow: visible; container-type: normal; background: #17120F; }
+  html.touch .close { height: auto; overflow: visible; container-type: normal; background: #FFFFFF; }  /* biel jak sekcja nad nią: widać ją wokół rosnącego obrazu (Marcin 2026-12-13) */
   /* 100lvh (Marcin 2026-12-13, nagranie): przy schowanych paskach Safari ekran jest wyższy i pod ramką 100svh zostawał brązowy pas
      z dołem stopki; ramka sięga do dołu w obu stanach (przesunięcie liczone w pikselach, więc nie płynie) */
   html.touch .close-frame { position: sticky; top: 0; height: 100vh; height: 100lvh; container-type: size; }
@@ -624,8 +624,9 @@
      dotknęła góry ekranu (exit-crossing), aż do wysokości stopki. Liczone w pikselach, bez jednostek zależnych od pasków */
   html.touch-css .close { view-timeline: --kn-close block; }
   /* transform z własną warstwą (Marcin 2026-12-13: ramka drgała przy przewijaniu w górę); Safari liczy go razem z przewijaniem */
-  html.touch-css .close-frame { position: relative; will-change: transform; animation: kn-hold linear both; animation-timeline: --kn-close;
-    animation-range: exit-crossing 0px exit-crossing var(--fh, 100svh); }
+  /* + wzrost jak zdjęcie z trawą (Marcin 2026-12-13): skala 0,9 -> 1 i zaokrąglenie 60 px -> 0, od wejścia sekcji od dołu, aż jej góra dojdzie do góry ekranu */
+  html.touch-css .close-frame { position: relative; will-change: transform; animation: kn-hold linear both, kn-grow linear both; animation-timeline: --kn-close, --kn-close;
+    animation-range: exit-crossing 0px exit-crossing var(--fh, 100svh), cover 0px cover 100svh; }
   @keyframes kn-hold { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--fh, 100svh), 0); } }
   /* Dotyk: ruch hero i zdjęcia pod hero w CSS (animation-timeline), liczony przez Safari razem z przewijaniem.
      Te same zakresy co w skrypcie: hero od góry do wyjazdu, zdjęcie rośnie od wejścia do pełnego wejścia, obraz w środku -15% -> 15% */

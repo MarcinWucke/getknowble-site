@@ -406,7 +406,9 @@ if (reduce) {
       onToggle: st => { gsap.ticker.remove(tick); if (st.isActive) gsap.ticker.add(tick); else corners(); } });
   };
   if (!TOUCH_CSS) grow(frame, '#reveal');
-  // obraz z ramą bez wzrostu (Marcin 2026-12-12: jak przed zmianą); stoi przypięty, a stopka na niego wjeżdża
+  // obraz z ramą na końcu wchodzi tak samo jak trawa (Marcin 2026-12-13); na dotyku robi to CSS (kn-grow)
+  if (!TOUCH) grow(document.getElementById('closeFrame'), '.close');
+  // obraz z ramą: wzrost jak trawa (Marcin 2026-12-13), potem stoi przypięty, a stopka na niego wjeżdża
   // ParallaxImage (kod): warstwa -15% -> +15% przez cały przejazd ramki przez ekran
   if (!TOUCH_CSS) gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
     scrollTrigger: { trigger: '#reveal', start: 'top bottom', end: 'bottom top', scrub: true } });
