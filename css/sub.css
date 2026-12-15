@@ -30,7 +30,7 @@
   @media (max-width: 809.98px) { .cur { display: none !important; } }
   @media (pointer: fine) and (min-width: 810px) { html.has-cur, html.has-cur * { cursor: none !important; } }
 /* etykieta kursora jak „Apartment Details ↗” w Casa Momo: ciemny prostokąt (róg 2 px), litery i strzałka się przewijają */
-  .cur-lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: #EDE4D6; font-size: 17px; line-height: 1.2;
+  .cur-lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: #EDE4D6; font-size: var(--fs-3, clamp(15px, 1.2vw, 19px)); line-height: 1.2;
     white-space: nowrap; visibility: hidden; transform: translate(-50%, -50%); }
   .cur.is-label { mix-blend-mode: normal; }
   .cur.is-label .cur-dot { opacity: 1; border-radius: 2px; background: #17120F; }
@@ -54,7 +54,7 @@
     .bar .nav, header .nav { display: none !important; }
     .mm-btn { display: inline-flex; align-items: center; position: absolute; z-index: 2; top: calc(var(--m, 16px) - 10px); right: var(--m, 16px);
       height: var(--navh, 36px); padding: 0 12px; border: 0; border-radius: 2px; cursor: pointer; pointer-events: auto;
-      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-3, 18px); line-height: 1.2; color: #EDE4D6;
+      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-ui, clamp(15px, 1.2vw, 19px)); line-height: 1.2; color: #EDE4D6;
       background: color-mix(in srgb, #EDE4D6 8%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       -webkit-tap-highlight-color: transparent; transition: color .5s cubic-bezier(.44, 0, .56, 1), background-color .5s cubic-bezier(.44, 0, .56, 1); }
     .mm-t { display: inline-grid; overflow: hidden; }
@@ -79,7 +79,7 @@
     .mm-open .mmenu nav { opacity: 1; }
     .mmenu nav { position: absolute; left: var(--m, 16px); top: calc(var(--mm-pad) + 27svh); display: flex; flex-direction: column; gap: 6px; }
     .mmenu a { display: block; overflow: hidden; color: inherit; text-decoration: none; font-family: var(--body, inherit);
-      font-size: var(--fs-1, 36px); line-height: 1.2; padding-bottom: .06em; -webkit-tap-highlight-color: transparent; }
+      font-size: var(--fs-1, max(33px, 5vw)); line-height: 1.2; padding-bottom: .06em; -webkit-tap-highlight-color: transparent; }
     .mmenu a > span { display: block; transform: translateY(105%); transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
     .mm-open .mmenu a > span { transform: none; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(.12s + var(--k) * .06s); }
     /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */

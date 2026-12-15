@@ -3,11 +3,10 @@
 3:I[39756,["$2"],"default"]
 4:I[37457,["$2"],"default"]
 c:"/_next/static/chunks/0ajjl9d38rth2.js"
-d:"/_next/static/chunks/2fcb3t7ktb_yt.js"
-e:"/_next/static/chunks/09qrf3_fl9rar.js"
-f:I[47489,["$2","$c","$d","$e"],"default"]
-16:"ViewportBoundary"
-17:I[97367,["$2"],"$16"]
+d:"/_next/static/chunks/0r8rquals_5l0.js"
+e:I[47489,["$2","$c","$d"],"default"]
+14:"ViewportBoundary"
+15:I[97367,["$2"],"$14"]
 :HL["/_next/static/chunks/1dol0qufea4_0.css","style"]
 :HL["/css/fonts.css","style"]
 5:T5a9,(function(){var d=document.documentElement;
@@ -22,26 +21,25 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches||window.CSSViewTransit
 e.preventDefault();try{sessionStorage.setItem('kn-pt','1')}catch(x){}d.classList.toggle('pt-dark',/^\/?$/.test(u.pathname.replace(/index\.html$/,'')));d.style.setProperty('--pt-y',scrollY+'px');d.classList.add('pt-out');setTimeout(function(){location.href=u.href},520)},true)})();7:X
 a:X
 a:C
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Lf",null,{}],["$L10","$L11","$L12","$L13"],"$L14"]}],"p":"$@15","v":null,"s":"$7"}}]]
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$Le",null,{}],["$Lf","$L10","$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$7"}}]]
 8:[["children",{"s":"contact","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@9","v":"$a","s":"$7"},"c":"$Qb"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dol0qufea4_0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","data-opt":"italia","data-how":"1","data-font":"hanken","children":[["$","head",null,{"children":[["$","link",null,{"rel":"stylesheet","href":"/css/fonts.css"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var d=document.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches,h=/^\\/?$/.test(location.pathname.replace(/index\\.html$/,''));if(h&&!r){d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},8000)}if(sessionStorage.getItem('kn-pt')==='1'&&!r){d.classList.add('pt-in');if(h)d.classList.add('pt-dark')}sessionStorage.removeItem('kn-pt')}catch(e){}"}}]]}],["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$5"}}]]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#17120F"}]]}],"$L18",null]}],"p":"$@19","v":null,"s":"$7"}},"u":"$@1a","b":"1evMRkHQyh5GCkTbkDmNW"}
-1b:I[97367,["$2"],"OutletBoundary"]
-1c:"$Sreact.suspense"
-1e:"MetadataBoundary"
-1f:I[97367,["$2"],"$1e"]
-20:I[27201,["$2"],"IconMark"]
-:HL["/_next/static/chunks/1n6zvwr8m1-gv.css","style"]
-10:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1n6zvwr8m1-gv.css","precedence":"next"}]
-11:["$","script","script-0",{"src":"/_next/static/chunks/0ajjl9d38rth2.js","async":true}]
-12:["$","script","script-1",{"src":"/_next/static/chunks/2fcb3t7ktb_yt.js","async":true}]
-13:["$","script","script-2",{"src":"/_next/static/chunks/09qrf3_fl9rar.js","async":true}]
-14:["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]
-18:["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact · Knowble"}],["$","meta","1",{"name":"description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","meta","2",{"property":"og:title","content":"Knowble: research-backed digital products for creators"}],["$","meta","3",{"property":"og:description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","meta","4",{"property":"og:url","content":"https://getknowble.com/"}],["$","meta","5",{"property":"og:site_name","content":"Knowble"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Knowble: research-backed digital products for creators"}],["$","meta","9",{"name":"twitter:description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","link","10",{"rel":"icon","href":"/icon.svg?icon.2rodhc-8fjlsh.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","11",{}]]}]}],null]}]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dol0qufea4_0.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","data-opt":"italia","data-how":"1","data-font":"hanken","children":[["$","head",null,{"children":[["$","link",null,{"rel":"stylesheet","href":"/css/fonts.css"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var d=document.documentElement,r=matchMedia('(prefers-reduced-motion: reduce)').matches,h=/^\\/?$/.test(location.pathname.replace(/index\\.html$/,''));if(h&&!r){d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},8000)}if(sessionStorage.getItem('kn-pt')==='1'&&!r){d.classList.add('pt-in');if(h)d.classList.add('pt-dark')}sessionStorage.removeItem('kn-pt')}catch(e){}"}}]]}],["$","body",null,{"children":[["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$5"}}]]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#17120F"}]]}],"$L16",null]}],"p":"$@17","v":null,"s":"$7"}},"u":"$@18","b":"YVcVFuw232WCcC1qPg_Ap"}
+19:I[97367,["$2"],"OutletBoundary"]
+1a:"$Sreact.suspense"
+1c:"MetadataBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/18mjkauge6mhj.css","style"]
+f:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/18mjkauge6mhj.css","precedence":"next"}]
+10:["$","script","script-0",{"src":"/_next/static/chunks/0ajjl9d38rth2.js","async":true}]
+11:["$","script","script-1",{"src":"/_next/static/chunks/0r8rquals_5l0.js","async":true}]
+12:["$","$L19",null,{"children":["$","$1a",null,{"name":"Next.MetadataOutlet","children":"$@1b"}]}]
+16:["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact · Knowble"}],["$","meta","1",{"name":"description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","meta","2",{"property":"og:title","content":"Knowble: research-backed digital products for creators"}],["$","meta","3",{"property":"og:description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","meta","4",{"property":"og:url","content":"https://getknowble.com/"}],["$","meta","5",{"property":"og:site_name","content":"Knowble"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"Knowble: research-backed digital products for creators"}],["$","meta","9",{"name":"twitter:description","content":"Knowble researches, builds and sells digital products that solve one real problem. Creators share them with their audience and earn up to 50% of net revenue, with no upfront cost."}],["$","link","10",{"rel":"icon","href":"/icon.svg?icon.2rodhc-8fjlsh.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","11",{}]]}]}],null]}]
 7:300
-1d:null
-1a:true
+1b:null
+18:true
 7:C
 9:"$undefined"
 6:"$undefined"
-19:"$undefined"
-15:"$undefined"
+17:"$undefined"
+13:"$undefined"

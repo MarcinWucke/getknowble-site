@@ -118,7 +118,7 @@
   /* Górny pasek: przyklejony poza obszarem wygładzanego przewijania (jak Casa Momo) */
   .bar { position: fixed; z-index: 10; left: 0; right: 0; top: 0; pointer-events: none; }
   /* Marcin 2026-12-12: przyciski paska średnią czcionką (--fs-2), logo 40 px jak w stopce */
-  .bar { --navh: calc(var(--fs-3) * 1.2 + 14px); }  /* Marcin 2026-12-13: przyciski paska małą czcionką */
+  .bar { --navh: calc(var(--fs-ui) * 1.2 + 14px); }  /* Marcin 2026-12-13: przyciski paska małą czcionką */
   .bar .mark { position: absolute; left: var(--m); top: calc(var(--m) - 10px); height: var(--navh); display: flex; align-items: center;
     font-family: var(--display); font-size: 40px; line-height: 1; color: var(--fg); text-decoration: none; opacity: 0; visibility: hidden; pointer-events: auto; }
   .nav { position: absolute; top: calc(var(--m) - 10px); right: var(--m); display: flex; gap: 4px; }
@@ -153,9 +153,9 @@
   .thumb:hover .tpic, .thumb[aria-pressed="true"] .tpic { opacity: 1; }
   .tmeta { display: flex; flex-direction: column; justify-content: space-between; height: 62px; font-size: 14px; line-height: 1.2; }
   /* miniatury rosną razem z małą czcionką (Marcin 2026-12-13: na dużym monitorze podpis nie mieścił się w 62 px); przy 17 px wymiary jak dotąd */
-  .thumb { width: calc(var(--fs-3, 17px) * 12.5); }
-  .tpic { width: calc(var(--fs-3, 17px) * 4.47); height: calc(var(--fs-3, 17px) * 3.65); }
-  .tmeta { height: calc(var(--fs-3, 17px) * 3.65); }
+  .thumb { width: calc(var(--fs-ui, 17px) * 12.5); }
+  .tpic { width: calc(var(--fs-ui, 17px) * 4.47); height: calc(var(--fs-ui, 17px) * 3.65); }
+  .tmeta { height: calc(var(--fs-ui, 17px) * 3.65); }
   .tnum { color: color-mix(in srgb, var(--fg) 70%, transparent); font-variant-numeric: tabular-nums; }
   .tcap { color: color-mix(in srgb, var(--fg) 70%, transparent); transition: color .3s; }
   .thumb[aria-pressed="true"] .tcap, .thumb:hover .tcap { color: var(--fg); }
@@ -176,6 +176,8 @@
   .statement .ln { display: inline; white-space: normal; }
   .statement .st1 .ln { white-space: nowrap; }
   .statement .st2 { text-align: right; }
+  /* Marcin 2026-12-15: jak w Casa Momo, pierwsza fraza tuż nad blokiem, linie coraz krótsze (schodki po lewej) */
+  html:not([data-opt="retro"]) .statement .st1, html:not([data-opt="retro"]) .statement .st2 { margin: 0; }
   /* Marcin 2026-12-15: każda fraza w osobnej linii, do prawej */
   @media (min-width: 810px) { .statement .st2 .ln { display: block; white-space: nowrap; } }
   html[data-opt="retro"] .statement { text-align: center; }
@@ -238,7 +240,7 @@
     .mk-cell { display: block; width: 100%; }
   }
   /* etykieta kursora jak „Apartment Details ↗” w Casa Momo: ciemny prostokąt (róg 2 px), litery i strzałka się przewijają */
-  .cur-lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: #EDE4D6; font-size: 17px; line-height: 1.2;
+  .cur-lab { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; color: #EDE4D6; font-size: var(--fs-3, clamp(15px, 1.2vw, 19px)); line-height: 1.2;
     white-space: nowrap; visibility: hidden; transform: translate(-50%, -50%); }
   .cur.is-label { mix-blend-mode: normal; }
   .cur.is-label .cur-dot { opacity: 1; border-radius: 2px; background: #17120F; }
@@ -455,19 +457,21 @@
      Instrument Serif: cały tekst. Gambarino: tylko znak KNOWBLE (hero, pasek, stopka) i napis w ramie obrazu.
      Rozmiary: --fs-1 zdanie pod hero i tytuły sekcji, --fs-2 akapity i linki w stopce, --fs-3 drobny tekst
      (pasek, przycisk, podpisy miniatur, etykiety, stopka prawna). Znak KNOWBLE i napis w ramie są częścią obrazu/logo. */
-  :root { --fs-1: max(36px, calc(5vw + 2px)); --fs-2: clamp(23px, calc(1.57vw + 2px), 28px); --fs-3: clamp(17px, calc(1.18vw + 1px), 21px); }  /* Marcin 2026-12-13: skala ok. 1,3 między małą a średnią na każdym ekranie; duża 5vw (było 5,5vw) */
+  :root { --fs-xl: max(44px, 7.8125vw); --fs-1: max(33px, 5vw); --fs-2: max(24px, 2vw); --fs-3: clamp(15px, 1.2vw, 19px); --fs-ui: var(--fs-3); }  /* 4 rozmiary na całej stronie (Marcin 2026-12-15): XL zdanie pod hero i tytuły podstron, L nagłówki, M akapity wstępu, S reszta, także przyciski */  /* przyciski, pasek i miniatury hero stałe 17 px (telefon 15) jak w Casa Momo (Marcin 2026-12-15) */
+  /* Marcin 2026-12-13: skala ok. 1,3 między małą a średnią na każdym ekranie; duża 5vw (było 5,5vw) */
   html[data-font="instrument"] { --fs-2: clamp(20px, 1.67vw, 28px); --fs-3: 16px; }
-  html:not([data-opt="retro"]) .statement p,
   html:not([data-opt="retro"]) .tx-title { font-size: var(--fs-1); line-height: .95; letter-spacing: -.024em; }
   html:not([data-opt="retro"]) .tx-title { width: auto; }
+  html:not([data-opt="retro"]) .statement p { font-size: var(--fs-1); line-height: .95;  /* L jak napis na trawie (Marcin 2026-12-15) */ letter-spacing: -.024em; }  /* zdanie pod hero jak w Casa Momo: 7,8125vw (113 px przy 1440, 150 px przy 1920), krótkie linie (Marcin 2026-12-15) */
   html:not([data-opt="retro"]) .copy p,
   html:not([data-opt="retro"]) .tx-text,
   html:not([data-opt="retro"]) .foot .fcol a,
-  html:not([data-opt="retro"]) .foot .fcontact a { font-family: var(--body); font-size: var(--fs-2); line-height: 1.3; letter-spacing: 0; }
+  html:not([data-opt="retro"]) .foot .fcontact a { font-family: var(--body); font-size: var(--fs-3); line-height: 1.45;  /* S jak napisy na dole stopki (Marcin 2026-12-15) */ letter-spacing: 0; }
   html:not([data-opt="retro"]) .btn,
   html:not([data-opt="retro"]) .tmeta, html:not([data-opt="retro"]) .cur-lab,
   html:not([data-opt="retro"]) .foot .lbl, html:not([data-opt="retro"]) .foot .legal { font-family: var(--body); font-size: var(--fs-3); }
-  html:not([data-opt="retro"]) .nav a { font-family: var(--body); font-size: var(--fs-3); }
+  html:not([data-opt="retro"]) .nav a { font-family: var(--body); font-size: var(--fs-ui); }
+  html:not([data-opt="retro"]) .btn, html:not([data-opt="retro"]) .tmeta, html:not([data-opt="retro"]) .cur-lab { font-size: var(--fs-ui); }
   .nav .btn { height: var(--navh); }
   /* Porównanie krojów tekstu (?font=general | satoshi | switzer | instrument) */
   html[data-font="general"] { --body: "General Sans", system-ui, sans-serif; }
@@ -521,6 +525,7 @@
   .mkl .tx-title { width: auto; margin: 0; text-align: left; }
   /* jeden zwarty akapit, szersza kolumna: cały tekst mieści się na ekranie razem z tytułem */
   .mkl .tx-text { width: auto; max-width: 34rem; margin-top: 2rem; text-align: left; line-height: 1.35; color: rgba(23, 18, 15, .78); }
+  html:not([data-opt="retro"]) .mkl .tx-text { font-size: var(--fs-3); line-height: 1.45; }  /* długie akapity Our work i How it works w rozmiarze S, żeby mieściły się przypięte (Marcin 2026-12-15) */
   .mkl-list { list-style: none; margin: 0; padding: calc(50vh - 110px - 6rem) 0 0 3vw; display: flex; flex-direction: column; gap: 7rem; }
   /* wiersz: numer, nazwa, grafika w równym polu po prawej (wszystkie produkty tej samej optycznej wielkości) */
   .mkl-row { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; column-gap: 1.6rem; color: #17120F; }
@@ -616,7 +621,7 @@
   .reveal-say { position: absolute; left: 0; right: 0; top: 22%; z-index: 1; margin: 0; text-align: center;
     font-family: var(--head); font-weight: 400; font-size: var(--fs-1); line-height: 1; letter-spacing: -.02em; color: #EDE4D6;
     text-shadow: 0 1px 24px rgba(23, 18, 15, .25); }
-  @media (max-width: 809px) { .reveal-say { top: 18%; font-size: 34px; } }
+  @media (max-width: 809px) { .reveal-say { top: 18%; font-size: max(33px, 5vw); } }
   /* Zdjęcia hero od pierwszej klatki, bez gradientowego placeholdera i bez czekania na skrypt (Marcin 2026-12-12) */
   html[data-opt="italia"] .pic { background: #17120F; }
   html[data-opt="italia"] .slide .ph { display: none; }
@@ -679,7 +684,7 @@
     .bar .nav, header .nav { display: none !important; }
     .mm-btn { display: inline-flex; align-items: center; position: absolute; z-index: 2; top: calc(var(--m, 16px) - 10px); right: var(--m, 16px);
       height: var(--navh, 36px); padding: 0 12px; border: 0; border-radius: 2px; cursor: pointer; pointer-events: auto;
-      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-3, 18px); line-height: 1.2; color: #EDE4D6;
+      font: inherit; font-family: var(--body, inherit); font-size: var(--fs-ui, clamp(15px, 1.2vw, 19px)); line-height: 1.2; color: #EDE4D6;
       background: color-mix(in srgb, #EDE4D6 8%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       -webkit-tap-highlight-color: transparent; transition: color .5s cubic-bezier(.44, 0, .56, 1), background-color .5s cubic-bezier(.44, 0, .56, 1); }
     .mm-t { display: inline-grid; overflow: hidden; }
@@ -704,7 +709,7 @@
     .mm-open .mmenu nav { opacity: 1; }
     .mmenu nav { position: absolute; left: var(--m, 16px); top: calc(var(--mm-pad) + 27svh); display: flex; flex-direction: column; gap: 6px; }
     .mmenu a { display: block; overflow: hidden; color: inherit; text-decoration: none; font-family: var(--body, inherit);
-      font-size: var(--fs-1, 36px); line-height: 1.2; padding-bottom: .06em; -webkit-tap-highlight-color: transparent; }
+      font-size: var(--fs-1, max(33px, 5vw)); line-height: 1.2; padding-bottom: .06em; -webkit-tap-highlight-color: transparent; }
     .mmenu a > span { display: block; transform: translateY(105%); transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
     .mm-open .mmenu a > span { transform: none; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(.12s + var(--k) * .06s); }
     /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */
