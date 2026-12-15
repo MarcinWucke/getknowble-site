@@ -83,8 +83,8 @@
     .mmenu a > span { display: block; transform: translateY(105%); transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
     .mm-open .mmenu a > span { transform: none; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(.12s + var(--k) * .06s); }
     /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */
-    .bar.on-light .mm-btn { color: #111111; background: color-mix(in srgb, #111111 8%, transparent); }
-    .bar.on-light .mmenu, html.top-light .mmenu { --mm-bg: #FFFFFF; color: #111111; }
+    .bar.on-light .mm-btn { color: #17120F; background: color-mix(in srgb, #17120F 8%, transparent); }
+    .bar.on-light .mmenu, html.top-light .mmenu { --mm-bg: #FFFFFF; color: #17120F; }
     /* logo w menu jak w Casa Momo: tylko gdy jest w pasku (na hero go nie ma) */
     /* podstrony: przycisk w pasku (flex), pasek nad ekranem menu */
     header.mm-host { position: relative; z-index: 20; }

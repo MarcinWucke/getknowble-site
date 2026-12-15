@@ -133,10 +133,10 @@
   .bar .mark, .links a { transition: color .4s ease; }
   .links { transition: background-color .4s ease; }
   .bar.on-light .mark, .bar.on-light .links a { color: var(--ink); }
-  .bar.on-light .links { background: color-mix(in srgb, #111111 8%, transparent); box-shadow: none; }  /* Marcin 2026-12-12: szkło jak na brązie (rozmycie, lekki odcień), bez obwódki */
-  .bar.on-light .links a { color: #111111; }
+  .bar.on-light .links { background: color-mix(in srgb, #17120F 8%, transparent); box-shadow: none; }  /* Marcin 2026-12-12: szkło jak na brązie (rozmycie, lekki odcień), bez obwódki */
+  .bar.on-light .links a { color: #17120F; }
   .bar .btn { transition: background-color .4s ease, color .4s ease, border-radius .7s cubic-bezier(.52, 0, 0, 1); }
-  .bar.on-light .btn { background: #111111; color: #FFFFFF; }
+  .bar.on-light .btn { background: #17120F; color: #FFFFFF; }
   .copy { position: absolute; left: var(--m); bottom: calc(var(--m) - 4px); }
   .copy p { font-size: clamp(20px, 1.98vw, 30px); line-height: 1.2; letter-spacing: -.2px; margin-bottom: 24px; }
   .copy .ln { display: block; white-space: nowrap; }
@@ -176,6 +176,8 @@
   .statement .ln { display: inline; white-space: normal; }
   .statement .st1 .ln { white-space: nowrap; }
   .statement .st2 { text-align: right; }
+  /* Marcin 2026-12-15: każda fraza w osobnej linii, do prawej */
+  @media (min-width: 810px) { .statement .st2 .ln { display: block; white-space: nowrap; } }
   html[data-opt="retro"] .statement { text-align: center; }
   html[data-opt="retro"] .statement p { margin: 0 auto; max-width: 19ch; }
   .statement small { display: block; margin-top: 40px; text-align: right; font-family: var(--body); font-size: var(--t-body); line-height: 1.25; color: var(--muted); }
@@ -564,35 +566,51 @@
     .mkl-pt .mkl-name { font-size: var(--fs-1); }
   }
   /* Marcin 2026-12-12: biel i czarny tekst w sekcjach Our work / How it works; duży tekst STIX Two Text; kontakt jako ostatni wiersz listy */
-  .paper { --paper: #FFFFFF; --fg: #111111; background: var(--paper); color: var(--fg); }
-  .paper .mkl-row { color: #111111; }
+  .paper { --paper: #FFFFFF; --fg: #17120F; background: var(--paper); color: var(--fg); }
+  .paper .mkl-row { color: #17120F; }
   .paper .mkl-n { color: rgba(17, 17, 17, .6); }
   .paper .mkl .tx-text, .paper .mkl-sub { color: rgba(17, 17, 17, .72); }
-  .paper .btn.btn-dark { background: #111111; color: #FFFFFF; }
+  /* niski ekran laptopa (np. 1280x720): dłuższy tekst Our work mieści się cały (Marcin 2026-12-15) */
+  @media (min-width: 810px) and (max-height: 820px) { #make .tx-text { margin-top: 1rem; line-height: 1.28; } #make .mkl-intro { padding-right: 1.5vw; } }  /* tylko Our work: How it works zostaje jak było (Marcin 2026-12-15) */
+  @media (min-width: 1000px) and (max-width: 1199px) { .mkl:not(.mkl-rev) { grid-template-columns: 47% 53%; } }  /* węższy laptop/tablet: szersza kolumna tekstu */
+  .paper .btn.btn-dark { background: #17120F; color: #FFFFFF; }
   html:not([data-opt="retro"]) .statement p, html:not([data-opt="retro"]) .tx-title, html:not([data-opt="retro"]) .mkl-name, html:not([data-opt="retro"]) .close h2 { font-family: var(--head); font-weight: 400; letter-spacing: -.02em; }
   html:not([data-opt="retro"]) .mkl-name { line-height: 1; }
   .mkl-end .mkl-sub { margin-top: 1.5rem; max-width: none; }
-  .mkl-end .tx-btns { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
-  .tx-end { height: 0; margin-top: calc(-50vh + 350px); }  /* tekst po lewej kończy się ok. 176 px nad ramą */
+  .mkl-end .tx-btns { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 1.5rem; }
+  .tx-end { height: 0; margin-top: 0; }  /* How it works ma własny odstęp na dole; wcześniej ujemny margines wciągał ramę na przycisk (Marcin 2026-12-15) */
   .mkl-end .mkl-n::before { content: '(05)'; visibility: hidden; }  /* bez numeru, ale w tej samej kolumnie co punkty */
   @media (max-width: 809px) { .tx-end { margin-top: 0; height: 4rem; } }  /* odstęp w bieli, nie przez margines (inaczej prześwituje ciemne tło nad obrazem) */
   /* Mozaika 3 zdjęć (Marcin 2026-12-12): duże pionowe po lewej, średnie poziome po prawej u góry, małe kwadratowe niżej;
      każde wyłania się z maski i przesuwa w swoim tempie */
-  .mosaic { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2vw; padding: 0 4vw 0; margin-top: -97px; }  /* 176 px pod tekstem Our work */
+  .mosaic { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 2vw; padding: 0 4vw 0; margin-top: -97px; }  /* mozaika podjeżdża 97 px; zapas pod tekstem Our work liczy pad() w initMkl */
   .mz { margin: 0; overflow: hidden; border-radius: 4px; background: #F2F2F2; }
   .mz-in { width: 100%; height: 118%; display: grid; place-items: center; will-change: transform; }
   .mz .ph { color: rgba(17, 17, 17, .7); border-color: rgba(17, 17, 17, .35); }
   /* artystyczny nieład (Marcin 2026-12-12): każde zdjęcie zaczyna się w innej kolumnie i na innej wysokości, bez obrotów */
   .mz-1 { grid-column: 1 / span 5; grid-row: 1 / span 2; aspect-ratio: 4 / 5; align-self: start; }
   .mz-2 { grid-column: 7 / span 5; grid-row: 1; aspect-ratio: 3 / 2; align-self: start; margin-top: 7vw; }
-  .mz-3 { grid-column: 6 / span 3; grid-row: 2; aspect-ratio: 1; align-self: start; margin-top: 3vw; }
-  .mz-4 { grid-column: 10 / span 3; grid-row: 2; aspect-ratio: 1086 / 1258; align-self: start; margin-top: 10vw; }
+  /* Marcin 2026-12-15: Problem -> Solved wyżej, z tym samym odstępem od zdjęcia z kawą co maszyna do pisania (3vw);
+     maszyna do pisania środkiem na środku jej wysokości (obie po 21,5vw szerokości; różnica wysokości 0,1584 szer. / 2 = 1,7vw) */
+  .mz-3 { grid-column: 6 / span 3; grid-row: 2; aspect-ratio: 1; align-self: start; margin-top: 4.7vw; }
+  .mz-4 { grid-column: 10 / span 3; grid-row: 2; aspect-ratio: 1086 / 1258; align-self: start; margin-top: 3vw; }
+  /* napis nad zdjęciem z kawą (Marcin 2026-12-15): środek napisu na linii górnej krawędzi dużego zdjęcia po lewej, jak How it works */
+  .mz-say { grid-column: 7 / span 5; grid-row: 1; align-self: start; margin: 0; transform: translateY(-50%); position: relative; z-index: 1;
+    font-family: var(--head); font-weight: 400; font-size: var(--fs-1); line-height: 1.02; letter-spacing: -.035em; color: #17120F; }
+  /* Art-iculate it.: kolorowy pas przesuwa się przez napis jak „Let us solve your problem.” na Products (Marcin 2026-12-15) */
+  .mz-say .ln { display: inline-block; white-space: nowrap; color: transparent;
+    background-image: linear-gradient(90deg, #17120F 0%, #17120F 33.33%, #ffe0b8 40%, #f3bf91 45%, #e7a278 50%, #d5886b 55%, #bd7270 60%, transparent 66.67%, transparent 100%);
+    background-position: 100% 0%; background-size: 300% 100%; background-clip: text; -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; filter: blur(3px); }
+  @media (prefers-reduced-motion: reduce) { .mz-say .ln { background-position: 0% 0%; filter: none; } }
   @media (max-width: 809px) {
     .mosaic { grid-template-columns: repeat(6, 1fr); gap: 12px; padding: 96px 16px; margin-top: 0; }
     .mz-1 { grid-column: 1 / span 5; grid-row: auto; }
     .mz-2 { grid-column: 2 / span 5; grid-row: auto; margin-top: 0; }
     .mz-3 { grid-column: 1 / span 3; grid-row: 3; margin-top: 0; }
     .mz-4 { grid-column: 4 / span 3; grid-row: 3; margin-top: 12vw; }
+    .mz-say { grid-column: 1 / -1; grid-row: 2; margin: 2.5rem 0 .5rem; transform: none; }
+    .mz-2 { grid-row: 3; } .mz-3, .mz-4 { grid-row: 4; }
   }
   /* Napis na zdjęciu po hero (Marcin 2026-12-12): kremowy, STIX, rośnie razem z ramką */
   .reveal-say { position: absolute; left: 0; right: 0; top: 22%; z-index: 1; margin: 0; text-align: center;
@@ -648,6 +666,7 @@
   html.ff-css #image, html.ff-css #word, html.ff-css .copy { animation: kn-hero-out linear both; animation-timeline: --kn-hero; animation-range: exit 0% exit 100%; }
   @keyframes kn-hero-par { from { translate: 0 0; } to { translate: 0 15svh; } }
   @keyframes kn-hero-out { from { opacity: 1; scale: 1; } to { opacity: .2; scale: 1.03; } }
+  html.touch-css .mz-1, html.touch-css .mz-2 { --s0: .9; --r0: 40px; animation: kn-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }  /* mozaika na dotyku (Marcin 2026-12-15) */
   @keyframes kn-grow { from { scale: var(--s0, .9); clip-path: inset(0 round var(--r0, 60px)); } to { scale: 1; clip-path: inset(0 round 0px); } }
   @keyframes kn-par { from { translate: 0 -15%; } to { translate: 0 15%; } }
   /* Drganie przypiętych tekstów pod koniec przewijania (Marcin 2026-12-12): strona i przypięty element przesuwały się o ułamki piksela
@@ -689,8 +708,8 @@
     .mmenu a > span { display: block; transform: translateY(105%); transition: transform .5s cubic-bezier(.52, 0, 0, 1); }
     .mm-open .mmenu a > span { transform: none; transition: transform .7s cubic-bezier(.52, 0, 0, 1) calc(.12s + var(--k) * .06s); }
     /* na jasnej sekcji: biały ekran i czarne napisy, jak pasek */
-    .bar.on-light .mm-btn { color: #111111; background: color-mix(in srgb, #111111 8%, transparent); }
-    .bar.on-light .mmenu, html.top-light .mmenu { --mm-bg: #FFFFFF; color: #111111; }
+    .bar.on-light .mm-btn { color: #17120F; background: color-mix(in srgb, #17120F 8%, transparent); }
+    .bar.on-light .mmenu, html.top-light .mmenu { --mm-bg: #FFFFFF; color: #17120F; }
     /* logo w menu jak w Casa Momo: tylko gdy jest w pasku (na hero go nie ma) */
     /* podstrony: przycisk w pasku (flex), pasek nad ekranem menu */
     header.mm-host { position: relative; z-index: 20; }
@@ -709,3 +728,18 @@
   }
   /* góra Safari (kolor tła strony) jak sekcja pod paskiem: biała na białych sekcjach (Marcin 2026-12-12) */
   html.top-light { background: #FFFFFF; }
+  /* How it works (Marcin 2026-12-15): duży tekst STIX jak zdanie pod hero, słowa od 15% krycia do pełnego, przycisk pod spodem */
+  .howst { padding: var(--tx-gap) max(48px, 3vw) var(--tx-gap); color: #17120F; }
+  /* jak zdanie pod hero: nagłówek duży po lewej, tekst do prawej (Marcin 2026-12-15) */
+  .howst-h, .howst-p { margin: 0; font-family: var(--head); font-weight: 400; font-size: var(--fs-1); line-height: 1.02; letter-spacing: -.035em; }
+  .howst-h { margin-bottom: .35em; }
+  /* Marcin 2026-12-15: tekst średnią czcionką, wyjustowany, na środku widoku; pod nim strzałka w dół i przycisk Work with us */
+  .howst .howst-p { max-width: 36rem; margin: 2.5em auto 0; font-family: var(--body); font-size: var(--fs-2); line-height: 1.4; letter-spacing: 0;
+    text-align: justify; text-align-last: center; hyphens: none; color: rgba(17, 17, 17, .85); }
+  .howst-go { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; margin-top: 2.5rem; }
+  .howst-arrow { width: 16px; height: 40px; color: rgba(17, 17, 17, .55); }
+  .howst .w { display: inline-block; opacity: .15; }  /* rozjaśnianie słów jak zdanie pod hero (Marcin 2026-12-15) */
+  .howst-p .ln { display: inline; }
+  /* szew: biała sekcja z obrazem zachodzi 3 px na How it works, żeby przy przewijaniu nie prześwitywało ciemne tło strony */
+  .close { box-shadow: 0 -3px 0 #FFFFFF; }
+  @media (max-width: 809px) { .howst { padding: 7rem 1rem 5rem; } .howst .howst-p { max-width: none; } }

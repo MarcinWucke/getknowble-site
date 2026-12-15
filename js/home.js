@@ -328,7 +328,7 @@ document.querySelectorAll('.bar a[href^="#"]').forEach(a => a.addEventListener('
   e.preventDefault(); smoother ? smoother.scrollTo(t, true, 'top top') : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }));
 // Słowa zdania pod hero: dzielimy na spany
-document.querySelectorAll('.statement .ln').forEach(ln => { ln.innerHTML = ln.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' '); });
+document.querySelectorAll('.statement .ln, .howst .ln').forEach(ln => { ln.innerHTML = ln.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' '); });
 // Litery do przewijania w przyciskach (każda w dwóch kopiach); czytnik ekranu dostaje całe słowo
 document.querySelectorAll('.roll').forEach(r => {
   const t = r.textContent;
@@ -349,7 +349,7 @@ if (!reduce && !TOUCH) ScrollTrigger.create({ trigger: '.close', start: 'top top
 const markEl = document.getElementById('mark');
 
 if (reduce) {
-  gsap.set('.statement .w', { opacity: 1 });
+  gsap.set('.statement .w, .howst .w', { opacity: 1 }); gsap.set('.mz-say .ln', { backgroundPosition: '0% 0%', filter: 'none' });
   // ograniczony ruch: mały znak w pasku pokazuje się bez animacji dopiero, gdy wielkie KNOW zjedzie z ekranu (nie nachodzi na nie)
   ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + Math.round(SVH() * .6) + ' top',
     onToggle: st => gsap.set(markEl, { autoAlpha: st.isActive || st.progress > 0 ? 1 : 0 }) });
@@ -369,7 +369,10 @@ if (reduce) {
   // 4. Zdanie (Casa Momo, kod komponentu Paragraph): każdy akapit liczy własny postęp od chwili, gdy jego góra
   //    dojdzie do 85% ekranu, do chwili, gdy jego dół dojdzie do 40%. Słowo ma d = średnia z położenia środka
   //    w poziomie i w pionie (0–1 w akapicie); rozjaśnia się od postępu 0,6·d do 0,6·d + 0,4, krycie 0,15 -> 1.
-  document.querySelectorAll('.statement p').forEach(par => {
+  // Art-iculate it.: pas jak na Products, przewijany razem ze stroną
+  document.querySelectorAll('.mz-say .ln').forEach(ln => gsap.fromTo(ln, { backgroundPosition: '100% 0%', filter: 'blur(3px)' },
+    { backgroundPosition: '0% 0%', filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: ln, start: 'top 90%', end: 'bottom 45%', scrub: true } }));
+  document.querySelectorAll('.statement p, .howst-h, .howst-p').forEach(par => {
     const words = [...par.querySelectorAll('.w')]; let diag = [];
     const measure = () => { const r = par.getBoundingClientRect(), W = r.width || 1, H = r.height || 1;
       diag = words.map(w => { const b = w.getBoundingClientRect();
@@ -385,15 +388,17 @@ if (reduce) {
   //    poprawiony o skalę i ograniczony do 0,8 krótszego boku / 2 (telefon: połowa tego); znika przy skali 0,996.
   const PHONE = () => document.documentElement.clientWidth < 810;
   const FINE = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const grow = (el, trig) => {
-    gsap.fromTo(el, { scale: () => PHONE() ? .9 : .5 }, { scale: 1, ease: 'none', immediateRender: true,
-      scrollTrigger: { trigger: trig, start: 'top bottom', end: () => FINE() ? 'top top' : 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+  // o.s0: skala na starcie, o.end: koniec wzrostu (mozaika: mniejsze zdjęcia, więc krócej)
+  const grow = (el, trig, o = {}) => {  // o.endTrigger: inny element, od którego liczony jest koniec
+    const S0 = () => o.s0 ? o.s0() : (PHONE() ? .9 : .5);
+    gsap.fromTo(el, { scale: S0 }, { scale: 1, ease: 'none', immediateRender: true,
+      scrollTrigger: { trigger: trig, start: 'top bottom', endTrigger: o.endTrigger || trig, end: o.end || (() => FINE() ? 'top top' : 'bottom bottom'), scrub: true, invalidateOnRefresh: true } });
     let lastClip = '';
     const corners = () => {
       const w = el.offsetWidth, h = el.offsetHeight, ph = PHONE(); if (!w) return;
       const f = el.getBoundingClientRect().width / w; let p;
       if (ph) { const r = el.getBoundingClientRect(); p = gsap.utils.clamp(0, 1, (SVH() - (r.top + r.height / 2 - h / 2)) / Math.max(1, h)); }
-      else p = gsap.utils.clamp(0, 1, (f - .5) / .5);
+      else { const s0 = S0(); p = gsap.utils.clamp(0, 1, (f - s0) / (1 - s0)); }
       let g = (ph ? p >= 1 : f >= .996) ? 0 : 2000 * (1 - p); if (g < .05) g = 0;
       let rad = g / Math.max(f, .05);
       if (rad > 0) { rad = Math.min(rad, Math.min(w, h) / 2 * .8 * (ph ? .5 : 1)) * (1 - p); if (rad < .05) rad = 0; }
@@ -409,6 +414,9 @@ if (reduce) {
   if (!TOUCH_CSS) grow(frame, '#reveal');
   // obraz z ramą na końcu wchodzi tak samo jak trawa (Marcin 2026-12-13); na dotyku robi to CSS (kn-grow)
   if (!TOUCH) grow(document.getElementById('closeFrame'), '.close');
+  // dwa pierwsze zdjęcia mozaiki wyłaniają się jak trawa: rosną z zaokrąglonymi rogami (Marcin 2026-12-15); na dotyku robi to CSS
+  if (!TOUCH_CSS) ['.mz-1', '.mz-2'].forEach(sel => { const el = document.querySelector(sel);
+    if (el) grow(el, el, { s0: () => PHONE() ? .9 : .8, endTrigger: PHONE() ? el : '.mz-2', end: 'bottom bottom' }); });  // gazeta kończy razem z kawą  // krótko: od 80%, gotowe, gdy całe zdjęcie jest na ekranie
   // obraz z ramą: wzrost jak trawa (Marcin 2026-12-13), potem stoi przypięty, a stopka na niego wjeżdża
   // ParallaxImage (kod): warstwa -15% -> +15% przez cały przejazd ramki przez ekran
   if (!TOUCH_CSS) gsap.fromTo(frameInner, { yPercent: -15 }, { yPercent: 15, ease: 'none',
@@ -584,10 +592,21 @@ function initMkl(sec) {
     const A = intro.querySelector('.mkl-a'), B = intro.querySelector('.mkl-b'), swap = vis(B);
     const introH = () => Math.max(A ? A.offsetHeight : 0, swap ? B.offsetHeight : 0, intro.offsetHeight);
     // zapas pod listą: sekcja kończy się dopiero pod tekstem obok, więc następna sekcja na niego nie najedzie
-    const pad = () => { list.style.paddingBottom = Math.max(0, Math.max(introH() + 110, innerHeight) - innerHeight / 2 - last.offsetHeight / 2) + 'px'; };
+    // niskie okno (Marcin 2026-12-15): gdy tekst nie mieści się pod paskiem, nie stoi przypięty (tytuł chowałby się pod logo),
+    // tylko przewija się razem z listą; pod tekstem zostaje odstęp, bo mozaika niżej podjeżdża 97 px w górę
+    const tall = () => introH() + 110 > innerHeight - 40;
+    const gap = () => 97 + Math.max(80, innerHeight * .1);
+    const pad = () => { list.style.paddingBottom = (tall() ? Math.max(0, intro.offsetTop + introH() + gap() - list.offsetTop - list.offsetHeight + (parseFloat(list.style.paddingBottom) || 0))
+      : Math.max(0, Math.max(introH() + 110 + gap(), innerHeight) - innerHeight / 2 - last.offsetHeight / 2)) + 'px'; };
     pad(); ScrollTrigger.addEventListener('refreshInit', pad);
     // tekst stoi, aż ostatni wiersz dojdzie do środka ekranu
-    ScrollTrigger.create({ trigger: intro, start: 'top top+=110', endTrigger: last, end: 'center center', pin: intro, pinSpacing: false, invalidateOnRefresh: true });
+    let pinST = null, rt;
+    const setPin = () => { const want = !tall();
+      if (want && !pinST) pinST = ScrollTrigger.create({ trigger: intro, start: 'top top+=110', endTrigger: last, end: 'center center', pin: intro, pinSpacing: false, invalidateOnRefresh: true });
+      else if (!want && pinST) { pinST.kill(true); pinST = null; } };
+    setPin();
+    const onResize = () => { clearTimeout(rt); rt = setTimeout(() => { setPin(); ScrollTrigger.refresh(); }, 300); };
+    addEventListener('resize', onResize);
     // wersja 2: po produktach tekst Our work wyjeżdża w górę, How it works wjeżdża od dołu, potem przewijają się punkty
     let tl, splitB;
     if (swap) {
@@ -603,7 +622,7 @@ function initMkl(sec) {
         .to(outEls, { autoAlpha: 0, y: -40, duration: .5, stagger: .05 }, 0)
         .to(inEls, { autoAlpha: 1, y: 0, duration: .5, stagger: .05 }, .45);
     }
-    return () => { ScrollTrigger.removeEventListener('refreshInit', pad); list.style.paddingBottom = ''; if (tl) { tl.kill(); gsap.set([A, B, ...A.querySelectorAll('.tx-title, .av-line, p'), ...B.querySelectorAll('.tx-title')], { clearProps: 'all' }); } if (splitB) splitB.revert(); };
+    return () => { ScrollTrigger.removeEventListener('refreshInit', pad); removeEventListener('resize', onResize); clearTimeout(rt); if (pinST) pinST.kill(true); list.style.paddingBottom = ''; if (tl) { tl.kill(); gsap.set([A, B, ...A.querySelectorAll('.tx-title, .av-line, p'), ...B.querySelectorAll('.tx-title')], { clearProps: 'all' }); } if (splitB) splitB.revert(); };
   });
 }
 // ---------- What we make: jak „Apartments” w Casa Momo ----------
@@ -664,7 +683,20 @@ if (!reduce) gsap.utils.toArray('.mz').forEach((f, k) => {
     scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
 });
 // Our work / How it works startuje po podziale tekstu na linie, żeby zmiana tekstu po lewej szła linia po linii
-document.fonts.ready.then(() => { initMkl(document.getElementById('make')); initMkl(document.getElementById('how')); ScrollTrigger.refresh(); });
+// How it works (Marcin 2026-12-15): nagłówek wchodzi w puste pole po lewej pod dużym zdjęciem mozaiki;
+// środek napisu na wysokości dolnej krawędzi grafiki Problem -> Solved (od 810 px; na telefonie zwykły odstęp)
+const alignHow = () => {
+  const how = document.getElementById('how'), t = how && how.querySelector('.tx-title'), m4 = document.querySelector('.mz-4'); if (!t || !m4) return;
+  how.style.marginTop = '';
+  if (innerWidth < 810) return;
+  // przypięty tekst stoi w pin-spacerze; jego miejsce w sekcji liczymy od spacera, nie od samego (może być fixed) elementu
+  const intro = how.querySelector('.mkl-intro'), holder = intro.parentElement.classList.contains('pin-spacer') ? intro.parentElement : intro;
+  const c = holder.getBoundingClientRect().top + t.offsetTop + t.offsetHeight / 2;
+  how.style.marginTop = Math.round(m4.getBoundingClientRect().bottom - c) + 'px';
+};
+ScrollTrigger.addEventListener('refreshInit', alignHow);
+// sort: przypięcia liczą się w kolejności na stronie, inaczej w Firefoksie rama z obrazem zaczyna się za wcześnie
+document.fonts.ready.then(() => { alignHow(); initMkl(document.getElementById('make')); initMkl(document.getElementById('how')); ScrollTrigger.sort(); ScrollTrigger.refresh(); });
 setOpt('italia');
 
 })();
