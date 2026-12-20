@@ -424,7 +424,7 @@
   .foot .fmark { font-family: var(--display); font-size: 40px; line-height: 1; color: inherit; text-decoration: none; }
   /* logo v2 (Marcin 2026-12-20): napis knowble jako tekst w STIX Two Text 700 (ostrzejszy niż SVG przy małym rozmiarze)
      + czerwony kwadrat jak w pliku logo: bok 0,118 em, odstęp 0,04 em, górna krawędź na wysokości wydłużeń */
-  .kn-w { display: inline-block; font-family: "STIX Two Text", Georgia, serif; font-weight: 700; font-size: 37px; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+  .kn-w { display: inline-block; font-family: "STIX Two Text", Georgia, serif; font-weight: 700; font-size: 37px; line-height: 1; letter-spacing: 0; white-space: nowrap; width: 156px; height: 37px; overflow: visible; vertical-align: top; }  /* stałe pole logo: bez przeskoku, gdy czcionka dochodzi później */
   .kn-w::after { content: ""; display: inline-block; width: .118em; height: .118em; margin-left: .04em; background: #E10600; vertical-align: baseline; transform: translateY(-.566em); }
   .foot .social { display: flex; gap: 10px; }
   .foot .social a, .foot .social span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--ink); transition: transform .2s; }
